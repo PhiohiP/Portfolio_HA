@@ -1,0 +1,20 @@
+[project]
+name = "mata-natuna"
+version = "1.0.0"
+description = "Satellite constellation study for vessels without AIS in the North Natuna Sea"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "sgp4"]
+license = { text = "MIT" }
+authors = [{ name = "Heart Alphionanda" }]
+
+[tool.setuptools]
+packages = ["natuna"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160
+lint.select = ["E", "F", "W", "B"]
+lint.ignore = ["E731"]
