@@ -2,9 +2,9 @@
 
 **What happens to an airport when its check-in system is attacked, and which backup saves the day?**
 
-A 3D model of Bali airport where every dot is a passenger, a replay of the real September 2025 attack in Europe, a short game, and the analysis behind them. "Nadi" is Indonesian for pulse.
+Walk through a 3D Ngurah Rai as its duty manager on the day check-in goes dark, fly over it, see the real September 2025 attack in Europe, and read the analysis behind it. "Nadi" is Indonesian for pulse.
 
-![Bali airport at dusk with its check-in system down](site/still.webp)
+![The duty manager facing the check-in lines at dusk](site/still.webp)
 
 ## What it found
 
@@ -15,6 +15,18 @@ A 3D model of Bali airport where every dot is a passenger, a replay of the real 
 | Which single backup helps most? | Offline passenger lists, best in 59 of 60 runs, if they halve the extra time. |
 
 The outage in Bali is invented. This project is about recovery and says nothing about how to attack a system.
+
+## How it is made
+
+Everything you see and hear is code: people (one skinned body, 13 bones, 12 baked motions, dressed by switches), the wave roof and split gates, carved patterns, plants, and a small gamelan. No model files. The line at the desks is the queue model's own number for that minute, international hall only.
+
+| File | What it does |
+|---|---|
+| `site/model.js`, `bali.js` | The queue model and the backups, shared with the analysis |
+| `site/human.js`, `street.js` | People and everything they do |
+| `site/terminal.js`, `build.js`, `tex.js`, `plants.js` | The terminal and its garden |
+| `site/world.js`, `crowd.js` | Southern Bali from open maps, light and sky, aircraft |
+| `site/walk.js`, `shift.js` | Walking and the shift |
 
 ## Run it
 
