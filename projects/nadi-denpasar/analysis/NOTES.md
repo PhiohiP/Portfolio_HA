@@ -22,3 +22,11 @@
 - The day on the page is one timetable close to the middle of the 60 redrawn runs in `uncertainty.mjs`. The findings quote those runs.
 - Assumed, not measured: strength and start of every backup, share of passengers using a desk (80% international, 60% domestic), queue space.
 - Not modelled: late arrivals, crew hours, security, immigration.
+
+## Art sources, checked December 2026
+
+- MakeHuman base mesh, targets, clothes, hair and skins. The project's LICENSE.md puts all bundled assets under CC0 1.0 (since September 2020) and says that exports carry no restriction. The older download mirror still has AGPL headers in the clothes files; the same files are in the CC0 set.
+- CMU motion capture, clips 07_01, 08_04, 09_01, 18_08, 18_10, 40_10, 40_11 and 77_02. Free for research and commercial use; the database asks for the acknowledgement given in the README. Hands for phone, laptop, suitcase, offering and greeting are placed by the script `art/clips.py`.
+- Poly Haven textures and leaf pictures, CC0.
+- One pair of shoes in the clothes set shows a sportswear logo. It is not used, and the logo on the shirts is painted over.
+- Speed was only measured on a computer without a graphics card, so frame rates on real laptops and phones are unknown. The page lowers its own detail when frames get slow.

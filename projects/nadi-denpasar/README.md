@@ -18,12 +18,14 @@ The outage in Bali is invented. This project is about recovery and says nothing 
 
 ## How it is made
 
-Everything you see and hear is code: people (one skinned body, 13 bones, 12 baked motions, dressed by switches), the wave roof and split gates, carved patterns, plants, and a small gamelan. No model files. The line at the desks is the queue model's own number for that minute, international hall only.
+The people are eighteen realistic bodies built from the MakeHuman base mesh, dressed for Bali with cloth, head wraps and flowers made here, and moved by recorded human motion. The clouds are a small volumetric simulation, lit from six sides so that they follow the sun. Carvings are Balinese vines turned into real relief. A camera pass adds contact shade, floor reflections, sunbeams and the colour grade. The daytime sun is held low on purpose, so that every hour looks golden. The line at the desks is the queue model's own number for that minute, international hall only.
 
 | File | What it does |
 |---|---|
 | `site/model.js`, `bali.js` | The queue model and the backups, shared with the analysis |
 | `site/human.js`, `street.js` | People and everything they do |
+| `site/post.js` | Contact shade, reflections, sunbeams, glow, colour |
+| `art/` | The scripts that made the people, motion, clouds, leaves and carvings |
 | `site/terminal.js`, `build.js`, `tex.js`, `plants.js` | The terminal and its garden |
 | `site/world.js`, `crowd.js` | Southern Bali from open maps, light and sky, aircraft |
 | `site/walk.js`, `shift.js` | Walking and the shift |
@@ -41,3 +43,5 @@ python -m http.server 8000     # open http://localhost:8000/projects/nadi-denpas
 ## Data and licences
 
 Flights: [adsb.lol](https://www.adsb.lol/docs/open-data/historical/), Open Database License 1.0; `site/europe.json` and `site/day.json` are derived databases under the same licence. Map: [Overture Maps](https://overturemaps.org), © OpenStreetMap contributors, ODbL. Routes: vradarserver standing data, CC0. Elevation: AWS Terrain Tiles. Airports: OurAirports.
+
+People: [MakeHuman](http://www.makehumancommunity.org) assets, CC0 1.0. Surfaces and leaves: [Poly Haven](https://polyhaven.com), CC0 1.0. Motion: the data used in this project was obtained from mocap.cs.cmu.edu; the database was created with funding from NSF EIA-0196217. BVH conversion by Bruce Hahne.
