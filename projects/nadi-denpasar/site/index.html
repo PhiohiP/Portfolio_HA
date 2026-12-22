@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nadi Denpasar</title>
+<meta name="description" content="What a check-in cyberattack does to an airport: measured in Europe in 2025, simulated in Bali."><meta name="theme-color" content="#d5e8ef">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"../../../assets/three.module.min.js"}}</script></head>
+<body data-mode="bali">
+<canvas id="c" aria-label="3D model of Bali airport. Every dot is a departing passenger. Drag to turn, scroll to zoom."></canvas><div id="labels" aria-hidden="true"></div>
+<header><a href="../../../" aria-label="Back to Heart Alphionanda">←</a><h1>Nadi Denpasar</h1><nav role="tablist"><button role="tab" data-m="bali" aria-selected="true">Bali</button><button role="tab" data-m="europe" aria-selected="false">Europe 2025</button><button role="tab" data-m="duty" aria-selected="false">You run it</button><button role="tab" data-m="findings" aria-selected="false">Findings</button></nav></header>
+<p id="load">Building the airport</p>
+<div id="now"><p id="day">A simulated day in Bali</p><p id="time">06:00</p><p class="cnt"><b id="wait">0</b> people waiting to check in</p><p class="cnt" id="lateline"><b id="late">0</b> late, a typical flight leaving now</p><p id="key"><span class="w">Waiting</span><span class="t">Checked in</span><span class="r">Flight is late</span><button id="ask">What is this?</button></p></div>
+<div id="what" class="card" hidden><p>A model of one day at Ngurah Rai. The map, buildings, gates and hills are real. Every dot is one of about 33,000 departing passengers.</p><p>The outage is simulated: nothing here is live, and this has not happened to Bali's check-in. How slow paper check-in gets was measured at Brussels Airport, attacked in September 2025.</p><p>The flight hours are rebuilt from where flights from Bali were picked up by radio receivers. The size of the queue area is an estimate.</p><div><button id="again">Play the opening again</button><button>Close</button></div></div>
+<aside id="plan" class="card"><button id="fold" aria-expanded="true">Plan</button><div id="body">
+<label class="sw"><input type="checkbox" id="down" checked><span>Check-in system down</span></label><p id="sum" aria-live="polite"></p>
+<div class="sl"><label for="slow">Paper takes <b id="slowv"></b> as long</label><input type="range" id="slow" min="1.5" max="6" step=".1"><small id="slowh"></small></div>
+<div class="sl"><label for="back">System returns at <b id="backv"></b></label><input type="range" id="back" min="8" max="30" step="1"></div>
+<h2>Backups</h2><div id="opts"></div></div></aside>
+<div id="veil"></div><section id="cap" hidden><p id="line" aria-live="polite"></p><div id="capb"></div></section>
+<section id="ask2" class="card" hidden></section>
+<footer><div class="row"><button id="play">Pause</button><button id="speed" aria-label="Playback speed">120×</button><button id="view">See the whole airport</button></div><div class="time"><canvas id="strip"></canvas><input id="scrub" type="range" min="300" max="1800" step="1" value="360" aria-label="Time of day"><div class="ends"><span>05:00</span><span id="stripkey">Each beat is a departure. Pale: planned. Red: late.</span><span>06:00</span></div></div></footer>
+<main id="eu" hidden><div class="top"><h2 id="euh"></h2><p id="eup"></p><div class="pick" id="eua"></div><div class="pick" id="eud"></div></div><canvas id="thr"></canvas><p id="tip"></p></main>
+<main id="find" hidden></main>
+<script type="module" src="main.js"></script></body></html>

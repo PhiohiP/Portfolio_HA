@@ -1,0 +1,10 @@
+import fs from 'fs'; import { flightsOf, simulate, BACKUPS, FIX } from '../site/bali.js'; import { run, median } from '../site/model.js';
+const day = JSON.parse(fs.readFileSync('../site/day.json')), F = flightsOf(day), rn = s => () => (s = (s * 16807) % 2147483647) / 2147483647, q = (v, p) => { v.sort((a, b) => a - b); return Math.round(v[Math.floor(p * (v.length - 1))]); };
+// redraw what we do not know: how each flight depends on the system, how lumpy the timetable is, and how many spare desks there are
+const draw = s => { const r = rn(s * 7919 + 13); for (let i = 0; i < 9; i++) r(); const spare = 1.05 + .35 * r(), j = 45 * r(), blk = [...Array(60)].map(() => (r() - .5) * 2 * j); return { spare, F: F.map(f => ({ ...f, h: r(), t: f.t + Math.round(blk[Math.floor(f.t / 30) % 60] * .8 + (r() - .5) * 20) })) }; };
+const old = FIX.spare, test = (slow, on = {}) => { const v = [], w = []; for (let s = 1; s <= 60; s++) { const d = draw(s); FIX.spare = d.spare; const r = simulate(d.F, { slow, on }); v.push(r.typical); w.push(r.two + r.lost); } FIX.spare = old; return { lo: q(v, .1), mid: q(v, .5), hi: q(v, .9), two: q(w, .5), twolo: q(w, .1), twohi: q(w, .9) }; };
+const out = { curve: [], back: {} }; for (const s of [1.5, 2, 2.5, 2.8, 3, 3.5, 4.1, 5, 6]) { out.curve.push({ s, ...test(s) }); console.log(s, JSON.stringify(out.curve.at(-1))); }
+for (const b of BACKUPS) { out.back[b.id] = test(4.1, { [b.id]: true }); console.log(b.id, JSON.stringify(out.back[b.id])); }
+for (const p of [['lists', 'crew'], ['lists', 'phone'], ['lists', 'early'], ['crew', 'phone']]) { out.back[p.join('+')] = test(4.1, Object.fromEntries(p.map(k => [k, true]))); console.log(p.join('+'), JSON.stringify(out.back[p.join('+')])); }
+// how often is each backup the best single one
+const win = {}; for (let s = 1; s <= 60; s++) { const d = draw(s); FIX.spare = d.spare; let b = null; for (const k of BACKUPS) { const r = simulate(d.F, { slow: 4.1, on: { [k.id]: true } }); if (!b || r.typical < b[0]) b = [r.typical, k.id]; } win[b[1]] = (win[b[1]] || 0) + 1; } out.win = win; console.log(win); fs.writeFileSync('sens.json', JSON.stringify(out));
