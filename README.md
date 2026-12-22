@@ -20,6 +20,6 @@ Walk with the arrow keys or WASD and press E to interact. On a phone, drag anywh
 
 ## Credits
 
-Characters, art and music are original. Fonts are [Jersey 20](https://github.com/scfried/soft-type-jersey) and [Geist](https://github.com/vercel/geist-font), both under the SIL Open Font License. [three.js](https://threejs.org) is MIT.
+Characters, art and music are original. Fonts are [Jersey 20](https://github.com/scfried/soft-type-jersey) and [Geist](https://github.com/vercel/geist-font), both under the SIL Open Font License. [three.js](https://threejs.org) r170 is included in `assets/` under the MIT licence.
 
 Licences: see each project folder. The Mata Natuna vessel data is CC BY-NC 4.0.

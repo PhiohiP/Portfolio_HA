@@ -29,5 +29,10 @@
 <section id="result" hidden></section>
 <p id="chap" hidden></p>
 <noscript><p class="nojs">The game needs JavaScript. <a href="cv.html">The CV</a> does not.</p></noscript>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+<script>
+// No WebGL, or a file that did not arrive: say so and lead to the CV instead of loading forever.
+(() => { const stop = why => { if (window.__g) return; const b = document.getElementById('start'); if (!b || b.dataset.off) return; b.dataset.off = why; document.querySelectorAll('.go .yr').forEach(e => e.remove()); const p = document.createElement('p'); p.className = 'off'; p.textContent = why == 'webgl' ? 'This browser has 3D graphics switched off, so the game cannot run here. The CV has the same projects, and they all work.' : 'The game did not load. Reload to try again, or go straight to the CV.'; b.parentNode.before(p); const a = document.querySelector('.go a'); a.textContent = 'Read the CV'; a.classList.add('btn'); b.remove(); };
+  const c = document.createElement('canvas'); if (!c.getContext('webgl2')) stop('webgl'); addEventListener('error', e => { if (e.target.tagName != 'IMG') stop('load'); }, true); })();
+</script>
 <script type="module" src="game/main.js"></script></body></html>
