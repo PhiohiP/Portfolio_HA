@@ -1,15 +1,25 @@
 # Heart Alphionanda
 
-My portfolio projects.
+My portfolio: a small game that walks through 2023 to 2026, and a CV in the same world.
 
-| Folder | What it is |
+| Path | What it is |
 |---|---|
+| [`index.html`](index.html), [`game/`](game) | The game. Four chapters, one battle per project, plain JavaScript and three.js |
+| [`cv.html`](cv.html) | The CV, with a small working system beside each project |
 | [`projects/mata-natuna`](projects/mata-natuna) | Satellite constellation study for vessels without AIS in the North Natuna Sea: Python model, tests and a 3D site |
 
 ## Run it
 
+There is no build step.
+
 ```bash
-python -m http.server 8000     # then open http://localhost:8000/mata-natuna/
+python -m http.server 8000     # then open http://localhost:8000
 ```
+
+Walk with the arrow keys or WASD and press E to interact. On a phone, drag anywhere and tap the button.
+
+## Credits
+
+Characters, art and music are original. Fonts are [Jersey 20](https://github.com/scfried/soft-type-jersey) and [Geist](https://github.com/vercel/geist-font), both under the SIL Open Font License. [three.js](https://threejs.org) is MIT.
 
 Licences: see each project folder. The Mata Natuna vessel data is CC BY-NC 4.0.

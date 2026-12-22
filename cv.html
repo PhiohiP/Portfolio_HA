@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heart Alphionanda: CV</title>
+<meta name="description" content="Aerospace engineering student at Institut Teknologi Bandung. Projects you can try, research, and experience in numbers.">
+<meta name="theme-color" content="#8fc3e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h14' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="hero" id="top">
+  <nav aria-label="Sections"><a class="play" href="index.html">Play the game</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <i class="cloud a"></i><i class="cloud b"></i><i class="cloud c"></i>
+  <div class="card win">
+    <img class="px face" src="game/art/heart26_face.png" width="96" height="96" alt="Pixel portrait of Heart">
+    <div><h1>Heart Alphionanda</h1>
+      <p>Aerospace engineering at Institut Teknologi Bandung, graduating 2027. I model a system, find the one constraint that decides it, and design around that.</p>
+      <ul class="types"><li class="t1">Systems and simulation</li><li class="t2">Finance and strategy</li><li class="t3">Chips and software</li><li class="t4">Leading and teaching</li></ul></div>
+  </div>
+  <div class="land" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="lead">Every project has a creature. Pick one, then try the small system beside it.</p>
+  <ul class="dex">
+    <li><a href="#cyc"><img class="px" src="game/art/d_weevo.png" alt=""><b>1st place</b>Carbon Youth Challenge</a></li>
+    <li><a href="#react"><img class="px" src="game/art/d_moogas.png" alt=""><b>1st place</b>REACT 2026</a></li>
+    <li><a href="#ibsc"><img class="px" src="game/art/d_voltter.png" alt=""><b>2nd place</b>IBSC 2026</a></li>
+    <li><a href="#sigap"><img class="px" src="game/art/d_sigapi.png" alt=""><b>Winner</b>Smart-X chip hackathon</a></li>
+    <li><a href="#kalenderapi"><img class="px" src="game/art/d_nimbowl.png" alt=""><b>Global Nominee</b>NASA Space Apps</a></li>
+    <li><a href="#sentinel"><img class="px" src="game/art/d_sentiray.png" alt=""><b>Semifinal</b>Airbus Fly Your Ideas</a></li>
+    <li><a href="#natuna"><img class="px" src="game/art/d_orbitern.png" alt=""><b>Own project</b>Mata Natuna</a></li>
+    <li><a href="#ambatusat"><img class="px" src="game/art/d_foilie.png" alt=""><b>Team design</b>AMBATUSAT</a></li>
+    <li><a href="#xray"><img class="px" src="game/art/d_roofle.png" alt=""><b>In progress</b>Settlement X&#8209;ray</a></li>
+  </ul>
+
+  <article class="win film" id="natuna">
+    <video src="assets/scan.mp4" poster="assets/scan.webp" muted loop playsinline preload="metadata" aria-label="Simulated satellites listening for ships, then sweeping the sea with radar"></video>
+    <div class="txt">
+      <img class="px pet" src="game/art/d_orbitern.png" alt="Orbitern, a tern with solar panel wings">
+      <p class="tag"><b>Own project</b> 2026</p>
+      <h3>Mata Natuna: finding ships that went quiet</h3>
+      <p>Which small satellites would keep track of vessels that stop broadcasting in the North Natuna Sea? I modelled orbits, radar, radio direction finding and cost, then checked the radar against real Sentinel-1 detections.</p>
+      <dl class="stats"><div><dt>located within 3 hours, in the model</dt><dd>78%</dd></div><div><dt>if a ship is fully silent</dt><dd>12%</dd></div><div><dt>estimated programme cost</dt><dd>$248M</dd></div></dl>
+      <p class="doc"><b>On file</b> Python package with 18 tests, method notes, 3D console.</p>
+      <div class="btns"><a class="btn" href="projects/mata-natuna/site/">Open the console</a><a class="btn alt" href="https://github.com/PhiohiP/Portfolio_HA/tree/main/projects/mata-natuna">Read the code</a></div>
+    </div>
+  </article>
+
+  <article class="win entry" id="ambatusat">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_foilie.png" alt="Foilie, a small satellite in gold foil and a red scarf">
+      <p class="tag"><b>Team design project</b> Aerospace vehicle design, ITB, 2026</p>
+      <h3>AMBATUSAT: keeping a small satellite talking, and warm</h3>
+      <p>A team design for 24 small satellites that would give Indonesia its own early warning from orbit. An alert has to reach the ground within two minutes, even when the satellite is on the wrong side of the sky and has to pass it along to a neighbour.</p>
+      <p><b>My part:</b> communications and thermal. Every radio link from antenna to margin, the frequency plan, the thermal model in Ansys, and the life-cycle cost.</p>
+      <p><b>What it showed:</b> every link holds in the worst case. The batteries do not. They fall below freezing on each pass through Earth's shadow, so the next version needs a heater or a better heat path.</p>
+      <dl class="stats"><div><dt>link cases that hold with 3 dB to spare</dt><dd>9 of 9</dd></div><div><dt>battery in Earth's shadow, limit is 0 °C</dt><dd>−10.7 °C</dd></div><div><dt>of ground contact a day, main group</dt><dd>219 min</dd></div></dl>
+      <p class="doc"><b>On file</b> 165-page team report, link budget workbook, thermal model with 66 parts and 211,274 nodes.</p>
+    </div>
+    <div class="sys" data-sys="amba"></div>
+  </article>
+
+  <article class="win entry" id="cyc">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_weevo.png" alt="Weevo, a silkworm carrying a spool of thread">
+      <p class="tag"><b>1st place</b> Carbon Youth Challenge 2026</p>
+      <h3>A textile plant that gets paid to cut carbon</h3>
+      <p>A dyeing plant in Karawang has to cut its own emissions 63% by 2036. It has about Rp3.3 billion of free cash a year and one 15-day shutdown each year to do the work in. We swapped gas for rice-husk heat, recovered waste heat, and brought suppliers and customers in.</p>
+      <p><b>My part:</b> the financial model with four plans and a sensitivity analysis, the system model, and the pitch.</p>
+      <dl class="stats"><div><dt>net present value</dt><dd>+Rp42.3bn</dd></div><div><dt>own emissions by 2036</dt><dd>−69%</dd></div><div><dt>supply chain emissions</dt><dd>−43%</dd></div></dl>
+      <p class="doc"><b>On file</b> 48-page proof of concept and 22-page strategy deck. Every number is labelled as case data, calculation, outside source or assumption.</p>
+    </div>
+    <div class="sys" data-sys="cyc"></div>
+  </article>
+
+  <article class="win entry" id="react">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_moogas.png" alt="Moogas, a cow with a gas flame on its tail">
+      <p class="tag"><b>1st place</b> REACT 2026 CSR pitching, Telkom University</p>
+      <h3>Kandang Sirkular: biogas that stays lit</h3>
+      <p>Pangalengan's dairy cows leave tens of thousands of tonnes of manure a year. Digesters exist, but many go cold because nobody is paid to keep them running. So the cooperative adds Rp200 per kilo of milk, only while the sensor says the unit is alive.</p>
+      <p><b>My part:</b> digester design, sensors with a digital twin, and the social return model.</p>
+      <dl class="stats"><div><dt>social return on each rupiah</dt><dd>2.35×</dd></div><div><dt>units, year 1 to year 3</dt><dd>25 → 100</dd></div><div><dt>CO₂e avoided in 10 years</dt><dd>2,780 t</dd></div></dl>
+      <p class="doc"><b>On file</b> proposal, 25-slide deck, digital twin, and a paper draft.</p>
+    </div>
+    <div class="sys" data-sys="react"></div>
+  </article>
+
+  <article class="win entry" id="ibsc">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_voltter.png" alt="Voltter, an otter holding a battery">
+      <p class="tag"><b>2nd place</b> International Business Solution Competition 2026</p>
+      <h3>EV Care Passport: a reason to come back</h3>
+      <p>Hybrid owners stop visiting Auto2000 when free service ends in year three. We gave the battery a health record that keeps its cover alive as long as the owner shows up for checks. The need comes first, the app comes second.</p>
+      <p><b>My part:</b> the concept and the whole financial projection.</p>
+      <dl class="stats"><div><dt>semifinal score, 1st of 29 teams</dt><dd>94.37</dd></div><div><dt>base case value</dt><dd>Rp51bn</dd></div><div><dt>of 5,000 simulated runs end positive</dt><dd>90%</dd></div></dl>
+      <p class="doc"><b>On file</b> 24-page paper with eight exhibits, final deck, and a clickable prototype.</p>
+    </div>
+    <div class="sys" data-sys="ibsc"></div>
+  </article>
+
+  <article class="win entry" id="sigap">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_sigapi.png" alt="Sigapi, a chip with a shield">
+      <p class="tag"><b>Best Industry Solution</b> Deeptech for Smart-X Hackathon 2026, ITB</p>
+      <h3>SIGAP-IC: a chip that asks who is speaking</h3>
+      <p>Indonesian mines use about 12 million detonators a year, and the electronic ones run on imported chips. In three days we took an industry spec to a working prototype: a 1 mm² design that obeys only a command it can verify. The client's limit was US$2 a chip.</p>
+      <p><b>My part:</b> chip architecture, part of the Verilog core, and the business case.</p>
+      <dl class="stats"><div><dt>attack scenarios rejected</dt><dd>6 of 6</dd></div><div><dt>analog runs passed, in simulation</dt><dd>213 of 215</dd></div><div><dt>variable cost per chip</dt><dd>$0.37</dd></div></dl>
+      <p class="doc"><b>On file</b> 12-chapter technical dossier, pitch deck with five appendices, FPGA demo. No silicon yet.</p>
+    </div>
+    <div class="sys" data-sys="sigap"></div>
+  </article>
+
+  <article class="win entry" id="kalenderapi">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_nimbowl.png" alt="Nimbowl, an owl with a cloud over one eye">
+      <p class="tag"><b>Global Nominee</b> NASA Space Apps 2026, Bandung</p>
+      <h3>KalenderApi: when zero is not zero</h3>
+      <p>A fire map that shows zero can mean two things: no fire, or a cloud in the way. We rebuilt Indonesia's fire calendar so it can also say "not observed", and so the switch between two satellites does not invent a trend.</p>
+      <p><b>My part:</b> presenting, data analysis and methods. Team of five.</p>
+      <dl class="stats"><div><dt>nominees from 35 projects</dt><dd>4</dd></div><div><dt>fire-season district-days mostly unseen, Central Kalimantan</dt><dd>1 in 9</dd></div></dl>
+      <p class="doc"><b>On file</b> live site, method and limits pages, and a paper draft.</p>
+      <div class="btns"><a class="btn" href="https://kalenderapi.vercel.app/" target="_blank" rel="noopener">Open KalenderApi</a></div>
+    </div>
+    <div class="sys" data-sys="api"></div>
+  </article>
+
+  <article class="win entry" id="sentinel">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_sentiray.png" alt="Sentiray, a manta ray made of carbon fibre">
+      <p class="tag"><b>Semifinalist</b> Airbus Fly Your Ideas 2026</p>
+      <h3>Carbon Sentinel: a wing panel with nerves</h3>
+      <p>The idea was a composite panel that feels its own damage. We wanted graphene sensors and had no aerospace lab, so we built the smallest honest version: a carbon-fibre panel, one strain gauge, a microcontroller and an anomaly detector. It works, and it shows how much one gauge misses.</p>
+      <p><b>My part:</b> project lead of five, and the pipeline that learns across airlines without sharing their data.</p>
+      <dl class="stats"><div><dt>teams worldwide in round two</dt><dd>66</dd></div><div><dt>from Indonesia</dt><dd>1</dd></div><div><dt>strain gauge on the prototype</dt><dd>1</dd></div></dl>
+      <p class="doc"><b>On file</b> several versions of a technical paper in AIAA format, prototype and code.</p>
+    </div>
+    <div class="sys" data-sys="sentinel"></div>
+  </article>
+
+  <article class="win entry" id="xray">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_roofle.png" alt="Roofle, a snail with a stack of houses for a shell">
+      <p class="tag"><b>In progress</b> Building mapping for sustainable cities, 2026</p>
+      <h3>Settlement X-ray: the alleys no map draws</h3>
+      <p>Before Jakarta upgrades a neighbourhood, a team walks it with paper forms. We read one satellite image instead: separate every building, map every alley by what fits through it, and tell planners where someone still needs to go and look.</p>
+      <p><b>My part:</b> the aerospace side. What the satellite's sensor can and cannot resolve, and how far a half-metre pixel can be trusted when an alley is barely wider than one.</p>
+      <dl class="stats"><div><dt>of 2,749 neighbourhood units still wait to be checked</dt><dd>1,904</dd></div><div><dt>alleys on the street map</dt><dd>53 m</dd></div><div><dt>alleys in the image, same place</dt><dd>15.0 km</dd></div></dl>
+      <p class="doc"><b>On file</b> prototype on open data and a short film. Building outlines come from OpenStreetMap for now.</p>
+    </div>
+    <div class="sys" data-sys="xray"></div>
+  </article>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <article class="win entry" id="ikms">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_kolega.png" alt="Kolega, three birds holding one scroll">
+      <p class="tag"><b>First author</b> IKMS 2026, accepted</p>
+      <h3>Why merged companies keep secrets from themselves</h3>
+      <p>Two companies merge on paper in a day. Their people keep sharing with old colleagues and not with new ones. I built a model of 300 people in three groups who copy whoever seems to be doing well, and asked what makes knowledge cross the line.</p>
+      <p><b>What came out:</b> moving people between groups helps when bias is low. When bias is high it breaks the old habits and builds no new ones. And if the reward stops when the moves start, sharing fades slowly enough that nobody notices.</p>
+      <p>The model beside this text is the real one, running in your browser.</p>
+      <dl class="stats"><div><dt>cross-group sharing, no bias</dt><dd>52%</dd></div><div><dt>with high bias</dt><dd>15%</dd></div><div><dt>repeats behind each result</dt><dd>64–128</dd></div></dl>
+      <p class="doc"><b>On file</b> paper in Indonesian, A1 poster, open code and data. Simulation results, not a survey of workers.</p>
+      <div class="btns"><a class="btn" href="https://github.com/PhiohiP/ikms2026-berbagi-pengetahuan" target="_blank" rel="noopener">Code and data</a></div>
+    </div>
+    <div class="sys" data-sys="ikms"></div>
+  </article>
+
+  <article class="win entry" id="plane">
+    <div class="txt">
+      <img class="px pet" src="game/art/d_protokol.png" alt="Protokol, an aeroplane in a tie">
+      <p class="tag"><b>Sole author</b> National seminar proceedings, Universitas Terbuka, 2025</p>
+      <h3>What a presidential aircraft says out loud</h3>
+      <p>The same aircraft speaks to two audiences. Abroad it carries the image of a country. At home it is a measure of whether people trust how money is spent. I compared four countries using critical discourse analysis.</p>
+      <p><b>What came out:</b> the symbol works until it clashes with a crisis or with missing information. Then the same aircraft costs trust instead of building it.</p>
+      <p class="doc"><b>On file</b> published paper, in Indonesian.</p>
+      <div class="btns"><a class="btn" href="https://conference.ut.ac.id/index.php/semnasip/article/download/6240/2631/16300" target="_blank" rel="noopener">Read the paper</a></div>
+    </div>
+    <div class="sys" data-sys="plane"></div>
+  </article>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="log">
+    <article class="win job wide"><div class="txt"><p class="tag"><b>Aug 2026 – now</b> American Institute of Aeronautics and Astronautics</p><h3>Chairman, ITB Student Branch</h3>
+      <p>The branch holds a three-year trial charter, so this term has to prove it can run. I set it up as a grid: every project leader can draw on every support team.</p>
+      <ul><li>4 flagship programmes, each with its own leader</li><li>3 shared support teams</li><li>Open to every faculty at ITB</li></ul>
+      <p class="doc"><b>On file</b> Grand Design 2026/2027 and a member guidebook.</p></div><div class="sys" data-sys="aiaa"></div></article>
+    <article class="win job wide"><div class="txt"><p class="tag"><b>Jul – Aug 2026</b> PT Iter Aero Industri</p><h3>Operations engineer, intern</h3>
+      <p>How would a tethered drone fight a fire on a high-rise, and what could go wrong? I wrote the concept of operations and took it through the full risk assessment used for drones.</p>
+      <ul><li>All 9 steps of JARUS SORA v2.5</li><li>22 hazards logged, each with a cause, effect and fix</li><li>Safe distances worked out from falling debris and heat, then checked against industrial data</li></ul>
+      <p class="doc"><b>On file</b> concept of operations with revision history, functional hazard assessment, requirements that trace back to their source.</p></div><div class="sys" data-sys="sora"></div></article>
+    <article class="win job wide"><div class="txt"><p class="tag"><b>May – Oct 2025</b> KMPN ITB</p><h3>Project manager, SONIC 2025</h3>
+      <p>A six-month programme that brings new students into aerospace engineering at ITB. I ran the committee, held the budget, and wrote what we would teach and why.</p>
+      <ul><li>68 people in 7 departments, for 78 new students</li><li>10 event days in 3 phases, on Rp13 million</li><li>7 learning profiles broken into 39 smaller ones, so progress could be checked</li></ul>
+      <p class="doc"><b>On file</b> a 338-page guidebook, from how to take criticism to the state of Indonesian aviation.</p></div><div class="sys" data-sys="sonic"></div></article>
+    <article class="win job"><p class="tag"><b>May 2026 – now</b> GSIC ITB</p><h3>Director of Innovation</h3><p>Two managers, two programmes: a campus-wide innovation summit, and a skills lab that runs from design thinking to taking research to market.</p><p class="doc"><b>On file</b> work plan with goals, budget and responsibilities, plus a candidate guide.</p></article>
+    <article class="win job"><p class="tag"><b>May 2025 – Mar 2026</b> MWA WM ITB</p><h3>Human capital development manager</h3><p>Built MIRANA, an internal programme that prepared 10 people to lead, and two workshops on data literacy and branding. Every participant rated both as satisfying.</p><p class="doc"><b>On file</b> programme design for the 2026 leadership school.</p></article>
+    <article class="win job"><p class="tag"><b>2023 – 2025</b> GAP, first-year programme at ITB</p><h3>From participant to speaker</h3><p>Joined in 2023, helped lead the curriculum division in 2024, came back in 2025 to speak about existentialism. The frying pan example went well.</p></article>
+    <article class="win job"><p class="tag"><b>Mar – Sep 2024</b> Aksantara ITB</p><h3>Robotics software engineer</h3><p>Wrote autonomy software for a competition drone: ROS for the mission, OpenCV for what it sees.</p></article>
+    <article class="win job"><p class="tag"><b>Mar 2025 – Feb 2026</b> KMPN ITB</p><h3>Head, student aspiration commission</h3><p>Collected student concerns, reviewed policy, and published a comparative policy analysis.</p></article>
+    <article class="win job"><p class="tag"><b>Tools</b> what I reach for</p><h3>In the bag</h3><p>Python, Verilog, Yosys, Artix-7 FPGA, ROS, OpenCV, CFD, DATCOM, JARUS SORA, Monte Carlo and cash-flow models.</p><p class="doc"><b>Certificates</b> Flight Data Analysis 101 and 201, machine learning (Microsoft), language models (Google).</p></article>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="win"><h2>Say hello</h2><p><a href="mailto:heartalphionanda@gmail.com">heartalphionanda@gmail.com</a></p><p><a href="https://www.linkedin.com/in/heart-alphionanda-72053b24a" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/PhiohiP" target="_blank" rel="noopener">GitHub</a><a href="index.html">Play the game</a></p></div>
+  <img class="px c1" src="game/art/d_weevo.png" alt=""><span class="cat ideya"></span><span class="cat nyata"></span>
+</footer>
+<script type="module" src="cv.js"></script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heart Alphionanda</title>
+<meta name="description" content="The portfolio of Heart Alphionanda, aerospace engineering student at ITB, as a small game you can walk through. Or skip straight to the CV.">
+<meta name="theme-color" content="#14171f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h14' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="game/game.css">
+</head><body>
+<canvas id="c" tabindex="-1" aria-label="Playable campus scene"></canvas>
+<header id="hud" hidden><p id="goal" aria-live="polite"></p><div><button id="snd" aria-pressed="false">Sound off</button><a href="cv.html">CV</a></div></header>
+<div id="tag" hidden></div>
+<div id="stick" hidden><i></i></div>
+<button id="act" hidden></button>
+<div id="battle" hidden><section class="foe"><b>Jamble</b><span>Everything, all at once</span><div class="bar"><i></i></div><small>Mess left</small></section><p id="count" hidden></p></div>
+<div id="air" hidden></div>
+<section id="box" hidden aria-live="polite"><canvas id="face" width="96" height="96"></canvas><div><b id="who"></b><p id="txt"></p></div><i id="next"></i></section>
+<section id="play" hidden></section>
+<div id="menu" hidden role="group" aria-label="Choices"></div>
+<div id="bins" hidden><button data-s="0"><i style="--i:6"></i>Big, left</button><button data-s="1"><i style="--i:5"></i>Small, right</button></div>
+<main id="title"><article class="card">
+  <div class="top"><canvas id="me" width="96" height="96" aria-hidden="true"></canvas><div><h1>Heart Alphionanda</h1><p>Aerospace engineering, Institut Teknologi Bandung. I turn ideas into systems that survive contact with real numbers.</p></div></div>
+  <ul>
+    <li><b>1st</b> Carbon Youth Challenge 2026</li><li><b>1st</b> REACT 2026, CSR pitching</li><li><b>2nd</b> IBSC 2026, business solutions</li>
+    <li><b>Winner</b> Best Industry Solution, Smart-X chip hackathon</li><li><b>Nominee</b> NASA Space Apps 2026, global stage</li><li><b>Semifinal</b> Airbus Fly Your Ideas 2026</li>
+  </ul>
+  <div class="go"><button id="start" data-y="23" disabled>Loading</button><button class="yr" data-y="24" disabled aria-label="Play from 2024">2024</button><button class="yr" data-y="25" disabled aria-label="Play from 2025">2025</button><button class="yr" data-y="26" disabled aria-label="Play from 2026">2026</button><a href="cv.html">Skip to CV</a></div>
+</article></main>
+<section id="lab" hidden></section>
+<section id="result" hidden></section>
+<p id="chap" hidden></p>
+<noscript><p class="nojs">The game needs JavaScript. <a href="cv.html">The CV</a> does not.</p></noscript>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="game/main.js"></script></body></html>
