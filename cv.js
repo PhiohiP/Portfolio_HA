@@ -123,4 +123,4 @@ const S = {
   }
 };
 document.querySelectorAll('.sys').forEach(b => { try { S[b.dataset.sys](b); } catch (e) { console.error(b.dataset.sys, e); b.remove(); } });
-const film = document.querySelector('video'); if (!calm) new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => {}) : film.pause()).observe(film); else film.controls = true;
+for (const film of document.querySelectorAll('video')) if (!calm) new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => {}) : film.pause()).observe(film); else film.controls = true;

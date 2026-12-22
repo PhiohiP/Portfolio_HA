@@ -1,4 +1,4 @@
-// 2026: four problems on land, one at sea. Every number here is the one in the CV.
+// 2026: five problems on land, one at sea. Every number here is the one in the CV.
 import { Sprite, dawn } from './world.js';
 import { Arena, ease } from './battle.js';
 import { $, say, choose, hush, wait, tween, sfx } from './ui.js';
@@ -72,10 +72,45 @@ export class Fires extends Arena {
       const at = await new Promise(d => B.forEach((b, i) => b.onclick = () => d(i))); B.forEach(b => b.disabled = true); const ok = at == r * 4 + c; B[r * 4 + c].textContent = '?'; B[r * 4 + c].classList.add('hole'); $('cl').textContent = ok ? 'Not observed. Good eyes.' : 'That one was a real zero. It was the "?"'; sfx(ok ? 'ok' : 'no'); if (ok) { round++; await this.hit(m0 * (1 - round / 3 * .7)); } await wait(1100); shut(); }
   }
 }
+const DIR = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+export class Sky extends Arena {
+  constructor() { super(26, pet('jeradar', 88, 108, 25), foe('nyasarrow', 100, 108, 21), ['Nyasarrow', 'You have arrived', 'Confidence left']); }
+  async run() {
+    const me = this.me; await this.open(['', 'Nyasarrow is pointing at something. It is always pointing at something.'], [me, 'This is Jeradar, a giraffe with a radar. "Nyasar" is what happens when you are lost and still walking fast. Jeradar just looks.', 'heart', 1]); await this.guide();
+    const p = await this.pick('GPS went bad near Jakarta on at least 17 days. Everyone asks who did it. What do we publish?', 'A name. People deserve an answer.', 'What the aircraft said, and nothing more.'); this.now = await this.catIn(p);
+    if (!p) { await say('Ideya', 'Ideya made a list of suspects. The moon is on it. So is Nyata.', 'ideya'); await say(me, 'I want to know too. But this data says when, and how bad. It does not say who.', 'heart', 2); } else { await say('Nyata', 'Nyata crossed out four sentences. The page got better.', 'nyata'); await say(me, 'What is left is enough. On the worst morning, 148 of 230 airliners said their GPS was poor. A week earlier, one did.', 'heart', 1); }
+    await say(me, 'And the landings took about as long as usual. It is a boring answer. I checked it twice, because it was boring.', 'heart'); close(this); this.glee = true; sfx('win'); await this.hit(.1); await say('', 'Nyasarrow spun around once and pointed at itself. "You are here." For the first time, it was right.'); return p;
+  }
+  // One radar sweep is one step. The runway takes an aircraft that comes in from the right, near the dashed line.
+  async guide() {
+    await say('', 'Jakarta, 8 April. The white aircraft is where the radar saw it. The red one is where GPS says it is. Bring the white one to the runway from the right.');
+    const C = 32, W = 10, H = 6, RY = 3, m0 = this.mess, START = [[8, 1, 4], [5, 5, 0]], JOKE = ['"Turn around. You have arrived."', '"Recalculating. Recalculating."', '"Your destination is on the left. All of it."', '"In 200 metres, become a boat."', '"Trust me. I am a satellite."'];
+    for (let n = 0; n < START.length;) {
+      let [x, y, d] = START[n], ox = 0, oy = 0, step = 0, px = x, py = y, k = 1, on = true, hot = null; const past = [];
+      const P = panel(`<header><b>Aircraft ${n + 1} of ${START.length}</b><small id="nj">${JOKE[0]}</small></header><canvas width="${W * C}" height="${H * C}" aria-label="Radar map. Use the three buttons to turn the aircraft."></canvas><div class="tools t3"><button data-t="-1">Turn left</button><button data-t="0">Straight on</button><button data-t="1">Turn right</button></div>`), g = P.querySelector('canvas').getContext('2d'), B = [...P.querySelectorAll('.tools button')], cx = v => v * C + C / 2;
+      const plane = (X, Y, dir, col, s = 1) => { g.save(); g.translate(X, Y); g.rotate(dir * Math.PI / 4); g.fillStyle = col; g.fillRect(-9 * s, -2 * s, 19 * s, 4 * s); g.fillRect(-2 * s, -10 * s, 5 * s, 20 * s); g.fillRect(-9 * s, -5 * s, 3 * s, 10 * s); g.restore(); };
+      let t0 = performance.now(); const draw = t => {
+        if (!on) return; g.fillStyle = '#0d1a33'; g.fillRect(0, 0, W * C, H * C); g.strokeStyle = '#1b3056'; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < W; i++) { g.moveTo(i * C + .5, 0); g.lineTo(i * C + .5, H * C); } for (let i = 1; i < H; i++) { g.moveTo(0, i * C + .5); g.lineTo(W * C, i * C + .5); } g.stroke();
+        const a = (t - t0) / 1100; g.fillStyle = '#7ad6c322'; g.beginPath(); g.moveTo(cx(0), cx(RY)); g.arc(cx(0), cx(RY), 420, a - .5, a); g.fill();
+        g.fillStyle = '#7ad6c330'; g.beginPath(); g.moveTo(cx(1) - 8, cx(RY)); g.lineTo(cx(4), cx(RY) - 40); g.lineTo(cx(4), cx(RY) + 40); g.fill(); g.strokeStyle = '#eef1f7'; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(cx(1), cx(RY)); g.lineTo(cx(4), cx(RY)); g.stroke(); g.setLineDash([]); g.fillStyle = '#eef1f7'; g.fillRect(cx(0) - 12, cx(RY) - 4, 30, 8); g.fillStyle = '#0d1a33'; for (let i = 0; i < 4; i++) g.fillRect(cx(0) - 9 + i * 7, cx(RY) - 1, 4, 2);
+        past.forEach(([X, Y], i) => { g.fillStyle = '#7ad6c3'; g.globalAlpha = .25 + .5 * i / past.length; g.fillRect(cx(X) - 2, cx(Y) - 2, 4, 4); }); g.globalAlpha = 1;
+        if (k >= 1) [-1, 0, 1].forEach(v => { const q = DIR[(d + v + 8) % 8]; g.fillStyle = hot === v ? '#ffd45e' : '#ffd45e66'; g.fillRect(cx(x + q[0]) - 3, cx(y + q[1]) - 3, 7, 7); });
+        const X = cx(px + (x - px) * k), Y = cx(py + (y - py) * k); if (step) { g.globalAlpha = .55 + .25 * Math.sin(t / 130); plane(Math.max(14, Math.min(W * C - 14, X + ox)), Math.max(14, Math.min(H * C - 14, Y + oy)), d + step, '#e86a4e'); g.globalAlpha = 1; } plane(X, Y, d, '#fff'); requestAnimationFrame(draw); }; requestAnimationFrame(draw);
+      B.forEach(b => { b.onpointerenter = b.onfocus = () => hot = +b.dataset.t; b.onpointerleave = b.onblur = () => hot = null; }); let landed = false;
+      while (!landed) {
+        const v = await new Promise(r => { const key = e => { const q = { ArrowLeft: -1, ArrowUp: 0, ArrowRight: 1 }[e.key]; if (q === undefined || e.repeat) return; e.preventDefault(); e.stopPropagation(); end(q); }, end = q => { removeEventListener('keydown', key, true); B.forEach(b => b.onclick = null); r(q); }; addEventListener('keydown', key, true); B.forEach(b => b.onclick = () => end(+b.dataset.t)); });
+        d = (d + v + 8) % 8; past.push([x, y]); if (past.length > 7) past.shift(); px = x; py = y; x += DIR[d][0]; y += DIR[d][1]; step++; sfx('talk'); const fx = ox, fy = oy, gx = Math.sin(step * 2.3 + n) * Math.min(70, 16 + step * 11), gy = Math.cos(step * 1.7 + n) * Math.min(52, 12 + step * 9); await tween(calm ? 80 : 420, q => { k = q; ox = fx + (gx - fx) * q; oy = fy + (gy - fy) * q; }); $('nj').textContent = JOKE[step % JOKE.length];
+        if (y == RY && x <= 3 && x >= 1 && DIR[d][0] < 0) landed = true;
+        else if (x < 1 || x >= W || y < 0 || y >= H) { sfx('no'); $('nj').textContent = 'It flew off the map. Jeradar called it back.'; await wait(1100); [x, y, d] = START[n]; px = x; py = y; ox = oy = step = 0; past.length = 0; }
+      }
+      sfx('ok'); B.forEach(b => b.disabled = true); $('nj').textContent = 'Down. Nobody asked the red one.'; past.push([x, y]); px = x; py = y; x = 0; y = RY; d = 4; await tween(500, q => { k = q; }); on = false; shut(); n++; await this.hit(m0 * (1 - n / START.length * .55));
+    }
+  }
+}
 export class Natuna extends Arena {
   constructor() {
     super(26, pet('orbitern', 104, 72, 23), foe('gelapung', 168, 132, 27), ['Gelapung', 'Dark, and afloat', 'Fog left'], true); this.by = 1.1; this.tint = { v: 0 };
-    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
+    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
     this.boat = new Sprite('boat', 56, 44, 2, 1, { px: 17, tilt: -.08 }).cell(1, 0); this.boat.visible = false; this.scene.add(this.boat); this.extra.push(t => { this.boat.position.set(this.fx, Math.sin(t * 1.3) * .1 - .1, this.fz); this.crew.forEach((s, i) => { if (s.visible && s.cols > 1) s.cell(Math.floor(t * 5 + i) % 4, 0); }); });
   }
   async run() {
@@ -105,9 +140,9 @@ export class Natuna extends Arena {
   }
   async friends() {
     const n = this.crew.length, tall = this.tall; await say('', 'Then somebody rolled up behind us. And somebody else. Everyone you met since 2023.');
-    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -2 + (i % 4) * 1.32 : -4.9 + i * 1.62, z = tall ? 7.4 + (i > 3) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .7 : .72); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
+    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -1.95 + (i % 4) * 1.22 : -4.9 + i * 1.42, z = tall ? 7.4 + (i > 3) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .7 : .72); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
     const go = async (L, line, v) => { await say('', line); for (const i of L) { const s = this.crew[i], [x, z] = s.home; await this.arc(s, x, 0, z, this.fx - 1, 1.6, this.fz + 1.4, 1.2, 260); sfx('hit'); tween(200, k => this.shake = (1 - k) * .25); this.arc(s, this.fx - 1, 1.6, this.fz + 1.4, x, 0, z, 1, 320); await wait(120); } await this.hit(v); };
-    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5, 6], 'Weevo and Moogas kept the lights on. Nimbowl marked every place we could not see.', .18);
+    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course.', .18);
   }
   async dawn() { this.glee = true; sfx('win'); await say('', 'Orbitern came over the horizon one more time.'); document.querySelector('.foe .bar i').style.width = 0; await tween(1300, k => { dawn(this.scene, this.sun, k); this.mess = .18 - .63 * ease(k); }); this.foe.visible = false; this.boat.visible = true; this.boat.scale.setScalar(this.tall ? .8 : 1); await say('', 'Under all that dark there was a boat. Maybe its radio broke. Maybe not. Nobody knows yet, but now somebody knows where to ask.'); }
 }

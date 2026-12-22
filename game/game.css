@@ -59,3 +59,4 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:no
 @media(min-width:900px){.foe{left:50%;transform:translateX(-50%)}#battle.up #count{top:calc(140px + var(--t))}}
 .off{font:500 15.5px/1.45 Geist,sans-serif;color:var(--red);margin:0 0 14px}.go a.btn{color:#fff;padding:12px 20px 17px}
 #me{background:#b9d3c4 url(art/portrait.png) center/100% no-repeat}
+.tools.t3{display:grid;grid-template-columns:repeat(3,1fr)}.tools.t3 button{text-align:center;padding-inline:4px}
