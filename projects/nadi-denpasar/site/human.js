@@ -69,7 +69,7 @@ export class People {
   }
   hold(L, p, k, fl, row) {
     const has = b => (fl >> b) & 1, M = this.M ||= new THREE.Matrix4(), O = this.O ||= new THREE.Matrix4(), put = (n, col) => { const m = this.K[n]; if (m.count >= m.instanceMatrix.count) return; m.setMatrixAt(m.count, M); if (col) m.setColorAt(m.count, col); m.count++; }, f = this.d.figs[k.fig], base = () => M.makeRotationY(p.a).scale(V.set(k.size, k.size, k.size)).setPosition(p.x, p.y, p.z), bone = b => { const D = f.D, o = (row * f.W + b * 3) * 4; O.set(D[o], D[o + 1], D[o + 2], D[o + 3], D[o + 4], D[o + 5], D[o + 6], D[o + 7], D[o + 8], D[o + 9], D[o + 10], D[o + 11], 0, 0, 0, 1); return base().multiply(O); };
-    if (has(7)) { base(); if (p.clip == CLIP.pull) M.multiply(O.makeRotationX(-.52).setPosition(-.23, .02, -.72)); else M.multiply(O.makeRotationY(k.rnd * 2 - 1).setPosition(-.42, 0, -.06 + k.rnd * .2)); put(L < 2 ? 'case' : 'caseLo', k.bag); }
+    if (has(7)) { base(); if (p.clip == CLIP.pull) M.multiply(O.makeRotationX(.52).setPosition(-.23, .02, -.80)); else M.multiply(O.makeRotationY(k.rnd * 2 - 1).setPosition(-.42, 0, -.06 + k.rnd * .2)); put(L < 2 ? 'case' : 'caseLo', k.bag); }
     if (L > 2) { if (has(13)) { bone(4); M.multiply(O.makeTranslation(0, f.m.h - .02, f.J[4][2])); put('gebogan'); } return; }
     if (has(6)) { bone(2); M.multiply(O.makeTranslation(0, f.J[3][1] - .30, f.J[2][2] - .135)); put('pack', k.bag2); } if (has(13)) { bone(4); M.multiply(O.makeTranslation(0, f.m.h - .02, f.J[4][2])); put('gebogan'); }
     if (has(15) && L < 2) { base(); M.multiply(O.makeRotationX(-.55).setPosition(-.012, f.J[2][1] + .115, .335)); put('phone'); } if (has(17)) { base(); M.multiply(O.makeTranslation(0, f.J[2][1] - .19, .37)); put('laptop'); }

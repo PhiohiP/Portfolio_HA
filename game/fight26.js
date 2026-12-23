@@ -1,4 +1,4 @@
-// 2026: five problems on land, one at sea. Every number here is the one in the CV.
+// 2026: six problems on land, one at sea. Every number here is the one in the CV.
 import { Sprite, dawn } from './world.js';
 import { Arena, ease } from './battle.js';
 import { $, say, choose, hush, wait, tween, sfx } from './ui.js';
@@ -107,10 +107,32 @@ export class Sky extends Arena {
     }
   }
 }
+// Check-in without a computer: a person, a name, a paper list.
+const DESK = [
+  ['Wayan S.', 'Singapore', '"I am Wayan. Half the line is Wayan."', [['Wayan S.', 'Singapore', '14C'], ['Wayan S.', 'Sydney', '14C'], ['Wayan A.', 'Singapore', '9A']], 0],
+  ['Olivia B.', 'Perth', '"I have been here since breakfast. Yesterday\'s."', [['Olivia P.', 'Perth', '3F'], ['Oliver B.', 'Perth', '22D'], ['Olivia B.', 'Perth', '22E']], 2],
+  ['Made K.', 'Tokyo', '"My bag is 23 kilos. Please do not lift it."', [['Made K.', 'Tokyo', '31A'], ['Made K.', 'Taipei', '31A'], ['Mads K.', 'Tokyo', '8C']], 0],
+  ['Kenji T.', 'Osaka', '"The machine said hello, then it went to sleep."', [['Kenta J.', 'Osaka', '17B'], ['Kenji T.', 'Osaka', '40H'], ['Kenji T.', 'Seoul', '40H']], 1],
+  ['Ketut R.', 'Jakarta', '"I am not in a hurry. My wife is."', [['Ketut R.', 'Surabaya', '6D'], ['Ketut B.', 'Jakarta', '6D'], ['Ketut R.', 'Jakarta', '12F']], 2]];
+export class Desk extends Arena {
+  constructor() { super(26, pet('jalist', 84, 88, 21), foe('antreptil', 112, 108, 25), ['Antreptil', 'Grows from the back', 'Metres left']); }
+  async run() {
+    const me = this.me; await this.open(['', 'Antreptil is in the check-in hall. The other end of Antreptil is in the car park.'], [me, 'This is Jalist, a Bali starling with a list. "Antre" means to queue. In September 2025 an attack took down check-in at airports in Europe. I asked what that would do to Bali.', 'heart', 1]);
+    const p = await this.pick('Every screen is dark, and the team can start one thing an hour. What goes first?', 'Fix the system. Then nobody has to wait.', 'Copies of the passenger list, today, on paper.'); this.now = await this.catIn(p);
+    if (!p) { await say('Ideya', 'Ideya is waiting for the system to come back. She has brought a cushion.', 'ideya'); await say(me, 'Somebody should fix it, yes. It took Brussels days. So what do we do at the desk in the meantime?', 'heart', 2); } else { await say('Nyata', 'Nyata sat on the list. It is now the safest list in the building.', 'nyata'); await say(me, 'In my model that is the best first move in 59 of 60 runs.', 'heart', 1); }
+    close(this); await this.desk(); this.glee = true; sfx('win'); this.bar(.06); await say(me, 'If nobody acts, a typical flight leaves 1 hour 49 late. With the list, 28 minutes. Paper is not exciting. That is why it still works.', 'heart', 1); await say('', 'Antreptil got its boarding pass. It is in the last row, and also in every row before it.'); return p;
+  }
+  async desk() {
+    await say('', 'Find each passenger on the list. Name and city both have to match.'); const N = DESK.length, m0 = this.mess;
+    for (let i = 0; i < N; i++) { const [n, c, q, L, ok] = DESK[i]; let note = q;
+      for (; ;) { const P = panel(`<header><b>${n} to ${c}</b><small>${i + 1} of ${N}</small></header><p>${note}</p><div class="list">${L.map(([a, b, s]) => `<button><b>${a}</b><span>${b}</span><small>${s}</small></button>`).join('')}</div>`), k = await new Promise(r => P.querySelectorAll('button').forEach((b, j) => b.onclick = () => r(j))); shut();
+        if (k == ok) { sfx('ok'); await this.hit(m0 * (1 - (i + 1) / N * .85)); break; } sfx('no'); note = L[k][0] == n ? `Right name, wrong city. ${L[k][1]} is lovely, but no.` : `That is ${L[k][0]} They would like their seat back.`; } }
+  }
+}
 export class Natuna extends Arena {
   constructor() {
     super(26, pet('orbitern', 104, 72, 23), foe('gelapung', 168, 132, 27), ['Gelapung', 'Dark, and afloat', 'Fog left'], true); this.by = 1.1; this.tint = { v: 0 };
-    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
+    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1], ['d_jalist', 84, 88, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
     this.boat = new Sprite('boat', 56, 44, 2, 1, { px: 17, tilt: -.08 }).cell(1, 0); this.boat.visible = false; this.scene.add(this.boat); this.extra.push(t => { this.boat.position.set(this.fx, Math.sin(t * 1.3) * .1 - .1, this.fz); this.crew.forEach((s, i) => { if (s.visible && s.cols > 1) s.cell(Math.floor(t * 5 + i) % 4, 0); }); });
   }
   async run() {
@@ -140,9 +162,9 @@ export class Natuna extends Arena {
   }
   async friends() {
     const n = this.crew.length, tall = this.tall; await say('', 'Then somebody rolled up behind us. And somebody else. Everyone you met since 2023.');
-    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -1.95 + (i % 4) * 1.22 : -4.9 + i * 1.42, z = tall ? 7.4 + (i > 3) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .7 : .72); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
+    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -2.05 + (i % 5) * 1.02 : -4.9 + i * 1.24, z = tall ? 7.4 + (i > 4) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .64 : .68); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
     const go = async (L, line, v) => { await say('', line); for (const i of L) { const s = this.crew[i], [x, z] = s.home; await this.arc(s, x, 0, z, this.fx - 1, 1.6, this.fz + 1.4, 1.2, 260); sfx('hit'); tween(200, k => this.shake = (1 - k) * .25); this.arc(s, this.fx - 1, 1.6, this.fz + 1.4, x, 0, z, 1, 320); await wait(120); } await this.hit(v); };
-    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course.', .18);
+    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7, 8], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course. Jalist had it all on paper.', .18);
   }
   async dawn() { this.glee = true; sfx('win'); await say('', 'Orbitern came over the horizon one more time.'); document.querySelector('.foe .bar i').style.width = 0; await tween(1300, k => { dawn(this.scene, this.sun, k); this.mess = .18 - .63 * ease(k); }); this.foe.visible = false; this.boat.visible = true; this.boat.scale.setScalar(this.tall ? .8 : 1); await say('', 'Under all that dark there was a boat. Maybe its radio broke. Maybe not. Nobody knows yet, but now somebody knows where to ask.'); }
 }
