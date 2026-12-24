@@ -69,7 +69,7 @@ button:disabled{opacity:.45;cursor:default;background:#0b0d08e6;color:var(--bone
 </ul><button id="nBack" class="hot">Back</button></div></div>
 <script>
 // No 3D graphics, or a file that never arrives: say so instead of "Loading" forever
-function stuck(t){const g=document.getElementById('go');if(!g||!g.disabled)return;for(const i of['go','go2','toMl'])document.getElementById(i).classList.add('hide');document.querySelector('#title p').innerHTML=t+' <a href="../../../cv.html#sampit" style="color:var(--bile);pointer-events:auto">See the short version in the CV.</a>'}
+function stuck(t){const g=document.getElementById('go');if(!g||!g.disabled)return;for(const i of['go','go2','toMl','toNote'])document.getElementById(i).classList.add('hide');document.querySelector('#title p').innerHTML=t+' <a href="../../../cv.html#sampit" style="color:var(--bile);pointer-events:auto">See the short version in the CV.</a>'}
 addEventListener('error',e=>{if(e.target===window||e.target.tagName==='SCRIPT')stuck('This page could not start.')},true);
 if(!document.createElement('canvas').getContext('webgl2'))addEventListener('DOMContentLoaded',()=>stuck('This story needs 3D graphics, and this browser has them turned off.'));
 </script>
