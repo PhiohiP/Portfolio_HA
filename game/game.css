@@ -61,3 +61,5 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:no
 #me{background:#b9d3c4 url(art/portrait.png) center/100% no-repeat}
 .tools.t3{display:grid;grid-template-columns:repeat(3,1fr)}.tools.t3 button{text-align:center;padding-inline:4px}
 .list{display:grid;gap:7px;margin-top:12px}.list button{display:grid;grid-template-columns:1.1fr 1fr 44px;gap:10px;align-items:baseline;text-align:left;border:3px solid var(--line);border-radius:5px;background:#fffaf0;padding:8px 12px 11px;font-size:20px;line-height:1.1}.list button:hover,.list button:focus-visible{background:#fff6cf}.list b{font-weight:400}.list small{text-align:right}
+.falls{display:flex;align-items:flex-end;gap:3px;height:120px;padding:6px 8px 0;border:3px solid var(--line);border-radius:5px;background:#0d1a33}.falls i{flex:1;background:#5870bd;min-height:2px}.falls i.in{background:#ffd45e}.falls i.past{background:none}
+.span{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}.span label{font-size:19px}.span input{display:block;width:100%;height:32px;accent-color:var(--red);touch-action:none}

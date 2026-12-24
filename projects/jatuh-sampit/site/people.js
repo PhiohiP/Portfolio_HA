@@ -1,0 +1,9 @@
+// Posed human figures (built from the CC0 MakeHuman body). Six poses each: idle, raising a hand x3, covering the head x2.
+import * as THREE from 'three';
+export async function loadPeople(u){const r=await fetch(u);if(!r.ok)throw Error(u);const c=atob((await r.json()).b64),y=new Uint8Array(c.length);for(let i=0;i<y.length;i++)y[i]=c.charCodeAt(i);const b=y.buffer,n=new DataView(b).getUint32(0,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),o=4+n,out={};
+ for(const m of M){const q=new Int16Array(b,o+m.p,m.nv*18),fl=new Uint8Array(b,o+m.f,m.nv),ix=new THREE.BufferAttribute(new Uint16Array(b,o+m.i,m.ni),1),P=[],N=[];
+  for(let k=0;k<6;k++){const p=new Float32Array(m.nv*3);for(let i=0;i<p.length;i++)p[i]=q[k*m.nv*3+i]/12000;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();P.push(p);N.push(g.attributes.normal.array)}
+  const F=new Float32Array(m.nv);for(let i=0;i<m.nv;i++)F[i]=fl[i]/255;out[m.n]={P,N,ix,fl:new THREE.BufferAttribute(F,1),h:m.h}}return out}
+export function figure(d){const g=new THREE.BufferGeometry(),p=new THREE.BufferAttribute(d.P[0].slice(),3),n=new THREE.BufferAttribute(d.N[0].slice(),3);p.setUsage(THREE.DynamicDrawUsage);n.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',p);g.setAttribute('normal',n);g.setAttribute('fl',d.fl);g.setIndex(d.ix);let la=0,lf=0;
+ const ch=(L,k,s)=>{const i=Math.min(s.length-2,Math.floor(k*(s.length-1))),f=k*(s.length-1)-i;return[L[s[i]],L[s[i+1]],f]};
+ g.userData.pose=(a,f)=>{if(Math.abs(a-la)<.002&&Math.abs(f-lf)<.002&&!(a===0&&la)&&!(f===0&&lf))return;la=a;lf=f;for(const [L,o] of[[d.P,p.array],[d.N,n.array]]){const [A,B,u]=ch(L,a,[0,1,2,3]);if(f<=0)for(let i=0;i<o.length;i++)o[i]=A[i]+(B[i]-A[i])*u;else{const h=f<.5,C=h?null:L[4],D=h?L[4]:L[5],w=h?f*2:f*2-1;for(let i=0;i<o.length;i++){const s=h?A[i]+(B[i]-A[i])*u:C[i];o[i]=s+(D[i]-s)*w}}}p.needsUpdate=n.needsUpdate=true};return g}

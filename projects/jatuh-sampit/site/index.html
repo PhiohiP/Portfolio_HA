@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jatuh Sampit</title>
+<meta name="claude:search" content="Jatuh Sampit is a dark, cinematic 3D web game about two dead rocket stages that fell on Indonesia: a Falcon 9 stage near Madura in 2016 and a ZhuQue-2E stage near Sampit in 2026. The player sits the watch, sees one thousand simulated futures for each fall, and decides what to tell people while nobody can be sure. A third mode challenges the player to beat a machine at predicting when real objects fall.">
+<style>
+@font-face{font-family:"Six Caps";src:url(lib/sixcaps.woff2) format("woff2");font-display:block}@font-face{font-family:"Archivo Narrow";font-weight:400 600;src:url(lib/archivo500.woff2) format("woff2");font-display:swap}@font-face{font-family:"Archivo Narrow";font-weight:700;src:url(lib/archivo700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#050604;--bone:#e9e4d2;--bile:#b9c46a;--fire:#ff5a1f;--dim:#a19f8d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--bone);font:500 17px/1.4 "Archivo Narrow","Arial Narrow",sans-serif;overflow:hidden}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,.big{font-family:"Six Caps","Haettenschweiler","Impact",sans-serif;font-weight:400;line-height:.86;margin:0;letter-spacing:.005em}
+button{font:700 17px/1 "Archivo Narrow","Arial Narrow",sans-serif;color:var(--bone);background:#0b0d08e6;border:1px solid #e9e4d266;min-height:48px;padding:0 20px;cursor:pointer}
+button:hover{background:var(--bone);color:#0b0d08}button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+button.hot{background:var(--fire);border-color:var(--fire);color:#120500}button.hot:hover{background:#ffd9c7}
+button:disabled{opacity:.45;cursor:default;background:#0b0d08e6;color:var(--bone)}
+.hide{display:none!important}.lay{position:fixed;inset:0;pointer-events:none}.lay button,.lay a,.lay canvas{pointer-events:auto}
+#title{display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,20px) max(6vh,24px)}
+#title h1{font-size:clamp(120px,27vh,300px)}#title p{max-width:34em;margin:.5em 0 1em;font-size:19px}
+#title div{display:flex;gap:10px;flex-wrap:wrap}
+#clock{position:absolute;top:24px;left:max(3vw,18px)}#clock b{display:block;font:400 clamp(72px,14vh,132px)/.86 "Six Caps","Impact",sans-serif;font-variant-numeric:tabular-nums}
+#clock span{color:var(--dim);font-size:15px}
+#alive{position:absolute;top:24px;right:max(3vw,18px);text-align:right}#alive b{display:block;font:400 clamp(72px,14vh,132px)/.86 "Six Caps","Impact",sans-serif;font-variant-numeric:tabular-nums;color:var(--bile)}#alive span{color:var(--dim);font-size:15px}
+#line{position:absolute;left:0;right:0;bottom:128px;text-align:center;padding:0 20px;font-size:clamp(19px,2.6vh,25px);min-height:2.8em;display:flex;align-items:flex-end;justify-content:center}
+#line span{max-width:32em;background:#050604b8;padding:5px 14px;opacity:0;transition:opacity .35s}#line span.on{opacity:1}#line i{font-style:normal;color:var(--bile)}
+#card{position:absolute;right:max(3vw,16px);bottom:104px;max-height:calc(100% - 120px);overflow:auto;width:min(470px,calc(100vw - 32px));background:#070805ee;padding:22px 24px 26px;border:1px solid #e9e4d233}#card h2{font-size:clamp(54px,9vh,80px)}#card .od{display:flex;gap:14px;align-items:center;margin:12px 0 10px}#card .od b{flex:none;padding-right:4px;font:400 clamp(54px,9vh,80px)/.9 "Six Caps","Impact",sans-serif;color:var(--fire);white-space:nowrap}#card .od p{margin:0}#dots{display:block;width:100%}#card ul{margin:12px 0 16px;padding-left:18px}#card li{margin:.3em 0}#card .row{display:flex;gap:10px;flex-wrap:wrap}#cbar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--fire);transform-origin:left}
+#skip,#snd{position:absolute;bottom:36px}#skip{right:max(3vw,18px)}#snd{left:max(3vw,18px)}
+#skip,#snd{border-color:#e9e4d233;color:var(--dim)}
+#cut{position:fixed;inset:0;background:#000000b0;opacity:0;pointer-events:none;transition:opacity .5s;display:grid;place-items:center;text-align:center;padding:20px}#cut.on{opacity:1}#cut .big{font-size:clamp(70px,17vh,170px)}
+#end{background:linear-gradient(90deg,#050604f2 0 44%,#05060400 78%);display:flex;align-items:center;padding:20px max(5vw,20px)}
+#end>div{max-width:520px}#end h2{font-size:clamp(64px,13vh,150px)}#end p{margin:.5em 0;font-size:18px}#end{overflow:auto}#end .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#tally{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin:14px 0}#tally b{font:400 clamp(38px,6.4vh,58px)/.95 "Six Caps","Impact",sans-serif;text-align:right;font-variant-numeric:tabular-nums}#tally b.f{color:var(--fire)}
+#ml{background:#0a0b07;overflow:auto;pointer-events:auto;padding:28px max(5vw,18px)}#ml .w{max-width:1100px;margin:auto}
+#ml h2{font-size:clamp(76px,14vh,140px)}#ml p{max-width:42em}#plot{width:100%;height:min(46vh,430px);display:block;cursor:crosshair;margin:10px 0;touch-action:none}
+#ml .row{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}#ml .row b{font:400 46px/1 "Six Caps","Impact",sans-serif}#ml .k{color:var(--dim)}
+#note{background:#050604f5;overflow:auto;pointer-events:auto;padding:32px max(5vw,18px)}#note div{max-width:44em;margin:auto}#note h2{font-size:92px;margin-bottom:12px}#note li{margin:.5em 0}#note a{color:var(--bile)}
+@media(max-width:760px){#title{background:linear-gradient(0deg,#050604f0 30%,#05060400 78%)}#line{bottom:92px}#card{bottom:84px}#skip,#snd{bottom:20px}#end{background:#050604d9}#alive b,#clock b{font-size:80px}#title h1{font-size:22vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#mad{position:fixed;left:0;top:0;display:none;pointer-events:none}#mad::before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border:2px solid var(--fire);border-radius:50%}#mad span{position:absolute;left:18px;top:-13px;font-weight:700;font-size:17px;background:#050604c4;padding:1px 8px}
+#title{background:linear-gradient(75deg,#050604e6,#05060400 52%)}#clock,#alive{text-shadow:0 0 14px #000,0 0 3px #000}#clock span,#alive span{color:var(--bone)}
+@media(max-width:760px){#title{background:linear-gradient(0deg,#050604f2 40%,#05060400 66%)}}
+#home{position:absolute;top:22px;left:max(5vw,20px);color:var(--bone);text-decoration:none;font-size:17px;padding:12px 0}#home:hover{color:var(--fire)}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head><body>
+<canvas id="gl" aria-label="3D view of the falling rocket stage"></canvas>
+<div id="mad"><span>Madura</span></div>
+<div id="title" class="lay"><a id="home" href="../../../">← Heart Alphionanda</a><h1>Jatuh Sampit</h1><p>Two dead rockets fell on Indonesia, ten years apart. Nobody was steering either one. You have the watch, both times.</p><div><button id="go" class="hot" disabled>Loading</button><button id="go2" class="hot" disabled>Sampit, 2026</button><button id="toMl">Beat the machine</button><button id="toNote">What is real</button></div></div>
+<div id="hud" class="lay hide">
+ <div id="clock"><b>06:52</b><span>Madura time</span></div>
+ <div id="alive" class="hide"><b>1000</b><span>futures still falling</span></div>
+ <div id="line" aria-live="polite"><span></span></div>
+ <div id="card" class="hide" role="dialog" aria-labelledby="cq"><h2 id="cq"></h2><div class="od"><b id="cb"></b><p id="cw"></p></div><canvas id="dots" aria-hidden="true"></canvas><ul id="cf"></ul><div class="row"><button id="cy" class="hot"></button><button id="cn"></button></div><i id="cbar"></i></div>
+ <button id="snd">Sound off</button><button id="skip">Skip ahead</button>
+</div>
+<div id="cut"><div class="big"></div></div>
+<div id="end" class="lay hide"><div><h2></h2><p id="e1"></p><div id="tally"></div><p id="e2"></p><div class="row"><button id="again" >Again</button><button id="other" class="hot">Next: Sampit, 2026</button><button id="toMl2">Beat the machine</button><button id="toNote2">What is real</button></div></div></div>
+<div id="ml" class="lay hide"><div class="w"><h2>Beat the machine</h2><p id="mq"></p><svg id="plot" role="img" aria-label="Altitude history with your guess"></svg><div class="row" id="mr"></div><div class="row" style="margin-top:14px"><button id="mGo" class="hot" disabled>Lock the guess</button><button id="mBack">Leave</button></div></div></div>
+<div id="note" class="lay hide"><div><h2>What is real</h2><ul>
+<li><b>Sumenep, 2016.</b> The second stage of the Falcon 9 that launched JCSAT-16 came down on 26 September 2016. Helium tanks were found on Giliraja and Giligenting, off Madura. Local reports describe a damaged animal pen. The ones read for this project mention no injuries.</li>
+<li><b>Its futures.</b> 1,000 simulated falls from the last published orbit (23:52 UTC), with small errors in altitude (1 km) and drag (10%). All of them share almost the same track. The threads are fanned apart so you can see them. “Around Indonesia” means a box from 11°S to 6°N and 95°E to 141°E, which includes sea and neighbours. The fall you replay is the one whose tank lands closest. It still misses Giliraja by 28 km.</li>
+<li><b>Sampit, 2026.</b> The second stage of ZhuQue-2E Y4 launched on 14 October 2026 and re-entered on 18 October. Brunei saw it break up around 17:30 Sampit time. People near Sampit heard a bang. The next morning a plantation worker found a metal plate, reported as up to nine metres long, about 3 km from housing. The workers had gone home. Officials reported nobody hurt. BRIN linked it to the rocket from its orbit; the transport safety committee noted the part number.</li>
+<li><b>The forecast that missed.</b> The Aerospace Corporation's page for this object shows 15:37 Sampit time, give or take an hour. It fell about two hours later. That is normal for this kind of fall, not a blunder.</li>
+<li><b>Its futures.</b> 1,000 falls from the last public orbit (13:56 Sampit time). How hard the air drags on it is the unknown. The spread comes from three estimates that do not use the landing: the decay rate in the orbit data, a similar stage from 2016, and the drag implied by the forecast itself. Exactly one of the thousand landed within 50 km of the find, 27 km away. It was not adjusted to do so.</li>
+<li><b>The sky.</b> Clouds come from NASA imagery of 25 September 2016 and 18 October 2026. The sunlight follows the real clock.</li>
+<li><b>Invented for the game.</b> The watch room, the calls and replies, the news request, the people and boats, the 25 minutes a fleet needs, the 10 minutes to clear the sky. The light on the beach is brighter than a real daytime re-entry. On the plantation the sound arrives within seconds; in reality it takes minutes. Nobody saw the plate land.</li>
+<li><b>The machine.</b> It predicts from public orbit data. On 41 objects that fell in December 2026 its average error was 21% lower than physics alone. 39 were satellites, only two were rockets. "Reference" times come from each object's last orbit plus physics, not from a sighting.</li>
+<li><b>The rocket and the people.</b> The Falcon stage is modelled from its public dimensions. The ZhuQue stage reuses that model at the right diameter, because its details are not public. The stains, torn insulation and pits are imagined. The figures start from the MakeHuman body, which is free of copyright (CC0), then get their own poses, clothes and hair.</li>
+<li><b>Credits.</b> Final orbit and first reconstruction: <a href="https://www.satobs.org/seesat/Sep-2016/0203.html">Ted Molczan, SeeSat-L</a>. December orbits: <a href="https://github.com/Tilakkumar13/fallen">Fallen by Tilak Kumar</a>, from CelesTrak, CC BY 4.0. Earth imagery: NASA GIBS. Sampit orbit and sightings: <a href="https://bruneiastronomy.org/web/2026/10/2026-oct-18-space-debris-re-entry-over-brunei/">Astronomical Society of Brunei Darussalam</a>. Forecast: <a href="https://aerospace.org/reentries/101070">The Aerospace Corporation</a>. Identification: <a href="https://www.brin.go.id/news/130952/benda-misterius-jatuh-di-sampit-brin-ungkap-jejak-roket-china-zhuque-2e">BRIN</a>.</li>
+</ul><button id="nBack" class="hot">Back</button></div></div>
+<script type="module" src="main.js"></script>
+</body></html>

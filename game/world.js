@@ -97,7 +97,7 @@ export function buildWorld(year) {
     const fl = [...Array(24)].map((_, i) => { const s = put('flutter', 18, 14, 0, 0, { cols: 8, px: 22, shadow: false }); const a = [rnd() * 30 - 15, 1 + rnd() * 3.4, rnd() * 30 - 13, rnd() * 9, i % 4]; anim.push(t => { s.cell(a[4] * 2 + (Math.floor(t * 9 + a[3]) % 2), 0); s.position.set(a[0] + Math.sin(t * .5 + a[3]) * 2.2, a[1] + Math.sin(t * 1.7 + a[3]) * .5, a[2] + Math.cos(t * .4 + a[3] * 2) * 2); }); return s; });
   }
   const boats = [];
-  if (year == 26) { // the coast: six problems on land, one at sea
+  if (year == 26) { // the coast: seven problems on land, one at sea
     const wm = waterMat(), sea = new THREE.Mesh(new THREE.PlaneGeometry(200, 70), wm); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -.55, -43.5); scene.add(sea); anim.push(t => wm.uniforms.t.value = t);
     for (let z = -9; z > -15.6; z -= .62) scene.add(box(4.4, .16, .54, wood, 0, -.02, z)); for (const x of [-2.1, 2.1]) for (const z of [-9.4, -12.2, -15]) { scene.add(box(.34, 2.2, .34, wood, x, .1, z)); }
     for (const [x, z] of [[-9, -17], [8, -15.5], [13.5, -20], [-15, -22], [3.5, -23], [-4.5, -20]]) { const b = put('boat', 56, 44, x, z, { cols: 2, y: -.75, px: 20 }); boats.push(b); anim.push(t => { b.position.y = -.78 + Math.sin(t * 1.1 + x) * .08; b.rotation.z = Math.sin(t * .9 + x) * .03; }); }

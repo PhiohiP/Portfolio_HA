@@ -1,4 +1,4 @@
-// 2026: six problems on land, one at sea. Every number here is the one in the CV.
+// 2026: seven problems on land, one at sea. Every number here is the one in the CV.
 import { Sprite, dawn } from './world.js';
 import { Arena, ease } from './battle.js';
 import { $, say, choose, hush, wait, tween, sfx } from './ui.js';
@@ -129,10 +129,30 @@ export class Desk extends Arena {
         if (k == ok) { sfx('ok'); await this.hit(m0 * (1 - (i + 1) / N * .85)); break; } sfx('no'); note = L[k][0] == n ? `Right name, wrong city. ${L[k][1]} is lovely, but no.` : `That is ${L[k][0]} They would like their seat back.`; } }
   }
 }
+// One thousand simulated falls of a dead rocket stage, counted per half hour from 14:30, 18 October 2026. The last bar is everything after 01:00.
+const FALL = [10, 12, 133, 120, 31, 136, 107, 36, 82, 67, 21, 49, 33, 20, 26, 18, 9, 15, 12, 6, 8, 49], clock = i => i > 20 ? 'much later' : `${String((14 + (i + 1 >> 1)) % 24).padStart(2, '0')}:${i % 2 ? '00' : '30'}`;
+export class Watch extends Arena {
+  constructor() { super(26, pet('tarsiaga', 84, 94, 22), foe('puingpong', 112, 112, 23), ['Puingpong', 'Lands when it lands', 'Height left']); }
+  async run() {
+    const me = this.me; await this.open(['', 'Puingpong is a piece of rocket. It has been falling since Wednesday. It is not in a hurry.'], [me, 'This is Tarsiaga, a tarsier on night duty. "Puing" means debris, and the rest is how it treats a forecast. In October 2026 a real one came down near Sampit, in Borneo.', 'heart', 1]);
+    const p = await this.pick('Everyone wants to know when it lands. The forecast says 15:37, give or take an hour. What do we tell them?', 'One time. People need something to plan with.', 'A window, and how sure we are of it.'); this.now = await this.catIn(p);
+    if (!p) { await say('Ideya', 'Ideya told everyone 15:37. At 15:38 everyone called Ideya.', 'ideya'); await say(me, 'She is right that people need something to hold. So we give them a window they can hold.', 'heart', 1); } else { await say('Nyata', 'Nyata said "some time today". It is the longest speech he has given this year.', 'nyata'); await say(me, 'Good, and we can do better than "today". Let us make it as short as we honestly can.', 'heart', 1); }
+    close(this); await this.window(); this.glee = true; sfx('win'); this.bar(.06); await say(me, 'It fell at 17:33, two hours after the forecast. In my thousand simulated falls, one landed within 50 kilometres of Sampit. That was the one we got.', 'heart', 2); await say('', 'Puingpong is on the ground. It says it meant to do that.'); return p;
+  }
+  // The shortest window that still holds eight falls in ten, three times, as the falls that did not happen drop out.
+  async window() {
+    await say('', 'Each bar is half an hour of simulated falls. Set a window that holds at least 8 in 10 of them. Keep it short, or nobody will read it.'); const R = [[0, '14:30. Nothing has fallen.'], [4, '16:30. Still up there.'], [6, '17:30. Tarsiaga has not blinked.']], N = FALL.length, m0 = this.mess;
+    for (let i = 0; i < R.length; i++) { const [from, head] = R[i], F = FALL.map((v, k) => k < from ? 0 : v), all = F.reduce((a, b) => a + b), sum = (a, b) => F.slice(a, b + 1).reduce((x, y) => x + y, 0) / all; let best = N; for (let a = from; a < N; a++) for (let b = a; b < N; b++) if (sum(a, b) >= .8) { best = Math.min(best, b - a + 1); break; }
+      let a = from, b = from + 1; const P = panel(`<header><b>${head}</b><small>round ${i + 1} of ${R.length}</small></header><div class="falls">${F.map((v, k) => `<i style="height:${v / 136 * 100}%"${k < from ? ' class="past"' : ''}></i>`).join('')}</div><div class="span"><label>From<input type="range" min="${from}" max="${N - 1}" value="${a}"></label><label>To<input type="range" min="${from}" max="${N - 1}" value="${b}"></label></div><p id="wn"></p><button class="btn go">Tell everyone</button>`), I = [...P.querySelectorAll('input')], bars = [...P.querySelectorAll('.falls i')], n = $('wn');
+      const up = () => { a = +I[0].value; b = +I[1].value; bars.forEach((e, k) => e.classList.toggle('in', k >= a && k <= b)); I[0].setAttribute('aria-valuetext', clock(a)); I[1].setAttribute('aria-valuetext', clock(b + 1)); n.textContent = `${clock(a)} to ${clock(b + 1)}: ${(sum(a, b) * 10).toFixed(1)} in 10 falls`; };
+      I[0].oninput = () => { if (+I[0].value > +I[1].value) I[1].value = I[0].value; up(); sfx('talk'); }; I[1].oninput = () => { if (+I[1].value < +I[0].value) I[0].value = I[1].value; up(); sfx('talk'); }; up();
+      await new Promise(done => P.querySelector('.go').onclick = () => { const c = sum(a, b), w = b - a + 1; if (c < .8) { sfx('no'); n.textContent = `Only ${(c * 10).toFixed(1)} in 10. Puingpong would love that window. Make it wider.`; } else if (w > best + 2) { sfx('no'); n.textContent = `True, but ${w / 2} hours long. The newsreader fell asleep. ${best / 2} is possible.`; } else done(); }); shut(); sfx('ok'); await this.hit(m0 * (1 - (i + 1) / R.length * .85)); await say('', ['Honest, and short enough to print. Then the clock moved, and some of those falls did not happen.', 'The window got a new shape. Every hour it stays up is also information.', 'Eight in ten. You also just said, out loud, that two in ten will surprise you.'][i]); }
+  }
+}
 export class Natuna extends Arena {
   constructor() {
     super(26, pet('orbitern', 104, 72, 23), foe('gelapung', 168, 132, 27), ['Gelapung', 'Dark, and afloat', 'Fog left'], true); this.by = 1.1; this.tint = { v: 0 };
-    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1], ['d_jalist', 84, 88, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
+    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1], ['d_jalist', 84, 88, 1], ['d_tarsiaga', 84, 94, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
     this.boat = new Sprite('boat', 56, 44, 2, 1, { px: 17, tilt: -.08 }).cell(1, 0); this.boat.visible = false; this.scene.add(this.boat); this.extra.push(t => { this.boat.position.set(this.fx, Math.sin(t * 1.3) * .1 - .1, this.fz); this.crew.forEach((s, i) => { if (s.visible && s.cols > 1) s.cell(Math.floor(t * 5 + i) % 4, 0); }); });
   }
   async run() {
@@ -162,9 +182,9 @@ export class Natuna extends Arena {
   }
   async friends() {
     const n = this.crew.length, tall = this.tall; await say('', 'Then somebody rolled up behind us. And somebody else. Everyone you met since 2023.');
-    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -2.05 + (i % 5) * 1.02 : -4.9 + i * 1.24, z = tall ? 7.4 + (i > 4) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .64 : .68); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
+    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -2.05 + (i % 5) * 1.02 : -4.9 + i * 1.12, z = tall ? 7.4 + (i > 4) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .64 : .68); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
     const go = async (L, line, v) => { await say('', line); for (const i of L) { const s = this.crew[i], [x, z] = s.home; await this.arc(s, x, 0, z, this.fx - 1, 1.6, this.fz + 1.4, 1.2, 260); sfx('hit'); tween(200, k => this.shake = (1 - k) * .25); this.arc(s, this.fx - 1, 1.6, this.fz + 1.4, x, 0, z, 1, 320); await wait(120); } await this.hit(v); };
-    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7, 8], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course. Jalist had it all on paper.', .18);
+    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course.', .21); await go([8, 9], 'Jalist had it all on paper. Tarsiaga had not slept since Wednesday, and saw it first.', .18);
   }
   async dawn() { this.glee = true; sfx('win'); await say('', 'Orbitern came over the horizon one more time.'); document.querySelector('.foe .bar i').style.width = 0; await tween(1300, k => { dawn(this.scene, this.sun, k); this.mess = .18 - .63 * ease(k); }); this.foe.visible = false; this.boat.visible = true; this.boat.scale.setScalar(this.tall ? .8 : 1); await say('', 'Under all that dark there was a boat. Maybe its radio broke. Maybe not. Nobody knows yet, but now somebody knows where to ask.'); }
 }
