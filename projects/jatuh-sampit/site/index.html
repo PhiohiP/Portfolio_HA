@@ -67,5 +67,11 @@ button:disabled{opacity:.45;cursor:default;background:#0b0d08e6;color:var(--bone
 <li><b>The rocket and the people.</b> The Falcon stage is modelled from its public dimensions. The ZhuQue stage reuses that model at the right diameter, because its details are not public. The stains, torn insulation and pits are imagined. The figures start from the MakeHuman body, which is free of copyright (CC0), then get their own poses, clothes and hair.</li>
 <li><b>Credits.</b> Final orbit and first reconstruction: <a href="https://www.satobs.org/seesat/Sep-2016/0203.html">Ted Molczan, SeeSat-L</a>. December orbits: <a href="https://github.com/Tilakkumar13/fallen">Fallen by Tilak Kumar</a>, from CelesTrak, CC BY 4.0. Earth imagery: NASA GIBS. Sampit orbit and sightings: <a href="https://bruneiastronomy.org/web/2026/10/2026-oct-18-space-debris-re-entry-over-brunei/">Astronomical Society of Brunei Darussalam</a>. Forecast: <a href="https://aerospace.org/reentries/101070">The Aerospace Corporation</a>. Identification: <a href="https://www.brin.go.id/news/130952/benda-misterius-jatuh-di-sampit-brin-ungkap-jejak-roket-china-zhuque-2e">BRIN</a>.</li>
 </ul><button id="nBack" class="hot">Back</button></div></div>
+<script>
+// No 3D graphics, or a file that never arrives: say so instead of "Loading" forever
+function stuck(t){const g=document.getElementById('go');if(!g||!g.disabled)return;for(const i of['go','go2','toMl'])document.getElementById(i).classList.add('hide');document.querySelector('#title p').innerHTML=t+' <a href="../../../cv.html#sampit" style="color:var(--bile);pointer-events:auto">See the short version in the CV.</a>'}
+addEventListener('error',e=>{if(e.target===window||e.target.tagName==='SCRIPT')stuck('This page could not start.')},true);
+if(!document.createElement('canvas').getContext('webgl2'))addEventListener('DOMContentLoaded',()=>stuck('This story needs 3D graphics, and this browser has them turned off.'));
+</script>
 <script type="module" src="main.js"></script>
 </body></html>
