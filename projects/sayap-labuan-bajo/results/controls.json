@@ -1,0 +1,989 @@
+{
+ "VD": 135.67140740441897,
+ "V12": 162.80568888530277,
+ "outboard": {
+  "factor": 0.24207707464694977,
+  "engine": 8.329038209250196,
+  "torsion": 14.87499958959338,
+  "f": [
+   4.408964694565595,
+   8.329038209250196,
+   12.58826552729681,
+   14.87499958959338,
+   16.392730558756913,
+   17.818244567193048,
+   24.954109102304482,
+   34.19875710253156,
+   37.18822946224707,
+   47.11613196266979,
+   50.256203315987705,
+   57.58172665833715
+  ]
+ },
+ "runs": [
+  {
+   "tag": "outboard soft, locked",
+   "V": 145.0,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 3658.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    0.15,
+    0.0
+   ],
+   "V": 30.0,
+   "kind": "at start",
+   "case": "A1 light, no fuel",
+   "h": 0.0,
+   "shape": [
+    4.740314651469685,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.23
+     ],
+     [
+      "aileronR",
+      0.23
+     ],
+     [
+      "rigid",
+      0.03
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    0.15,
+    0.5
+   ],
+   "V": 30.0,
+   "kind": "at start",
+   "case": "A4 MTOW, full fuel",
+   "h": 0.0,
+   "shape": [
+    4.058479344215215,
+    [
+     [
+      "4.2 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.12
+     ],
+     [
+      "aileronR",
+      0.12
+     ],
+     [
+      "rigid",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    0.15,
+    0.75
+   ],
+   "V": 39.375,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 3658.0,
+   "shape": [
+    4.80135704916452,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.09
+     ],
+     [
+      "aileronR",
+      0.09
+     ],
+     [
+      "rigid",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    0.15,
+    0.9
+   ],
+   "V": 171.25,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    0.15,
+    1.0
+   ],
+   "V": 176.875,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    3.25,
+    0.0
+   ],
+   "V": 30.0,
+   "kind": "at start",
+   "case": "A1 light, no fuel",
+   "h": 0.0,
+   "shape": [
+    5.014994759081476,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.26
+     ],
+     [
+      "aileronR",
+      0.26
+     ],
+     [
+      "rigid",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    3.25,
+    0.5
+   ],
+   "V": 30.0,
+   "kind": "at start",
+   "case": "A1 light, no fuel",
+   "h": 0.0,
+   "shape": [
+    4.886879375889905,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.17
+     ],
+     [
+      "aileronR",
+      0.17
+     ],
+     [
+      "rigid",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    3.25,
+    0.75
+   ],
+   "V": 30.0,
+   "kind": "at start",
+   "case": "A1 light, no fuel",
+   "h": 3658.0,
+   "shape": [
+    4.876385768295677,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.12
+     ],
+     [
+      "aileronR",
+      0.12
+     ],
+     [
+      "rigid",
+      0.01
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    3.25,
+    0.9
+   ],
+   "V": 169.375,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    3.25,
+    1.0
+   ],
+   "V": 175.625,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    8.0,
+    0.0
+   ],
+   "V": 125.625,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    8.0,
+    0.5
+   ],
+   "V": 149.375,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 3658.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    8.0,
+    0.75
+   ],
+   "V": 153.75,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    8.0,
+    0.9
+   ],
+   "V": 161.875,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    8.0,
+    1.0
+   ],
+   "V": 167.5,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    16.0,
+    0.0
+   ],
+   "V": 118.75,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": [
+    26.225611130130048,
+    [
+     [
+      "26.1 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.66
+     ],
+     [
+      "aileronR",
+      0.61
+     ],
+     [
+      "29.4 Hz mode",
+      0.09
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "aileron",
+    16.0,
+    0.5
+   ],
+   "V": 120.0,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    16.0,
+    0.75
+   ],
+   "V": 129.375,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    16.0,
+    0.9
+   ],
+   "V": 133.75,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "aileron",
+    16.0,
+    1.0
+   ],
+   "V": 137.5,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "elevator",
+    0.15,
+    0.0
+   ],
+   "V": 58.75,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 0.0,
+   "shape": [
+    11.120873947313209,
+    [
+     [
+      "11.6 Hz mode",
+      1.0
+     ],
+     [
+      "elevator",
+      0.31
+     ],
+     [
+      "12.8 Hz mode",
+      0.1
+     ],
+     [
+      "rigid",
+      0.04
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "elevator",
+    0.15,
+    0.5
+   ],
+   "V": 68.125,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 3658.0,
+   "shape": [
+    10.351332901260436,
+    [
+     [
+      "10.6 Hz mode",
+      1.0
+     ],
+     [
+      "11.5 Hz mode",
+      0.28
+     ],
+     [
+      "elevator",
+      0.17
+     ],
+     [
+      "9.4 Hz mode",
+      0.12
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "elevator",
+    0.15,
+    0.75
+   ],
+   "V": 78.125,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": [
+    10.450473278000825,
+    [
+     [
+      "10.6 Hz mode",
+      1.0
+     ],
+     [
+      "11.5 Hz mode",
+      0.18
+     ],
+     [
+      "9.4 Hz mode",
+      0.12
+     ],
+     [
+      "elevator",
+      0.11
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "elevator",
+    0.15,
+    0.9
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "elevator",
+    0.15,
+    1.0
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "elevator",
+    3.25,
+    0.0
+   ],
+   "V": 56.25,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 0.0,
+   "shape": [
+    11.164277105220334,
+    [
+     [
+      "11.6 Hz mode",
+      1.0
+     ],
+     [
+      "elevator",
+      0.33
+     ],
+     [
+      "12.8 Hz mode",
+      0.1
+     ],
+     [
+      "9.9 Hz mode",
+      0.04
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "elevator",
+    3.25,
+    0.5
+   ],
+   "V": 66.875,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 6096.0,
+   "shape": [
+    11.09420217028873,
+    [
+     [
+      "11.6 Hz mode",
+      1.0
+     ],
+     [
+      "elevator",
+      0.23
+     ],
+     [
+      "12.8 Hz mode",
+      0.09
+     ],
+     [
+      "rigid",
+      0.05
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "elevator",
+    3.25,
+    0.75
+   ],
+   "V": 75.0,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": [
+    10.475841295591128,
+    [
+     [
+      "10.6 Hz mode",
+      1.0
+     ],
+     [
+      "11.5 Hz mode",
+      0.16
+     ],
+     [
+      "9.4 Hz mode",
+      0.12
+     ],
+     [
+      "elevator",
+      0.11
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "elevator",
+    3.25,
+    0.9
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "elevator",
+    3.25,
+    1.0
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    0.15,
+    0.0
+   ],
+   "V": 71.875,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": [
+    8.336862345503912,
+    [
+     [
+      "8.3 Hz mode",
+      1.0
+     ],
+     [
+      "rudder",
+      0.22
+     ],
+     [
+      "10.1 Hz mode",
+      0.15
+     ],
+     [
+      "9.4 Hz mode",
+      0.13
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "rudder",
+    0.15,
+    0.5
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    0.15,
+    0.75
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    0.15,
+    0.9
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    0.15,
+    1.0
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    3.25,
+    0.0
+   ],
+   "V": 106.875,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 6096.0,
+   "shape": [
+    10.527883600791641,
+    [
+     [
+      "10.8 Hz mode",
+      1.0
+     ],
+     [
+      "9.9 Hz mode",
+      0.52
+     ],
+     [
+      "8.7 Hz mode",
+      0.41
+     ],
+     [
+      "rudder",
+      0.24
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "rudder",
+    3.25,
+    0.5
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    3.25,
+    0.75
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    3.25,
+    0.9
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "rudder",
+    3.25,
+    1.0
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  },
+  {
+   "tag": [
+    "all",
+    0.15,
+    1.0
+   ],
+   "V": 176.875,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "all",
+    3.25,
+    1.0
+   ],
+   "V": 175.0,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "all",
+    0.15,
+    0.75
+   ],
+   "V": 39.375,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 3658.0,
+   "shape": [
+    4.801593927898427,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.09
+     ],
+     [
+      "aileronR",
+      0.09
+     ],
+     [
+      "rigid",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "all",
+    3.25,
+    0.75
+   ],
+   "V": 30.0,
+   "kind": "at start",
+   "case": "A1 light, no fuel",
+   "h": 3658.0,
+   "shape": [
+    4.876608422068142,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.12
+     ],
+     [
+      "aileronR",
+      0.12
+     ],
+     [
+      "elevator",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "all",
+    12.0,
+    0.0
+   ],
+   "V": 128.125,
+   "kind": "flutter",
+   "case": "A4 MTOW, full fuel",
+   "h": 3658.0,
+   "shape": [
+    26.128633282982108,
+    [
+     [
+      "26.2 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.5
+     ],
+     [
+      "aileronR",
+      0.48
+     ],
+     [
+      "26.7 Hz mode",
+      0.43
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "all",
+    24.0,
+    0.0
+   ],
+   "V": 145.0,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 6096.0,
+   "shape": null
+  },
+  {
+   "tag": [
+    "hm06",
+    "aileron",
+    0.75
+   ],
+   "V": 48.125,
+   "kind": "flutter",
+   "case": "A1 light, no fuel",
+   "h": 6096.0,
+   "shape": [
+    4.732158302531106,
+    [
+     [
+      "5.0 Hz mode",
+      1.0
+     ],
+     [
+      "aileronL",
+      0.12
+     ],
+     [
+      "aileronR",
+      0.12
+     ],
+     [
+      "rigid",
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "tag": [
+    "hm06",
+    "aileron",
+    1.0
+   ],
+   "V": 999.0,
+   "kind": null,
+   "case": null,
+   "h": null,
+   "shape": null
+  }
+ ]
+}

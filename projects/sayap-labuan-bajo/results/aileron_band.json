@@ -1,0 +1,372 @@
+[
+ {
+  "f": 1.5,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 171.25,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 3.25,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 169.375,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 5.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 167.5,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 6.5,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 165.0,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 8.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 161.875,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 10.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 156.25,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 13.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 146.25,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 16.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 133.75,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 19.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 118.75,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 22.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 106.875,
+  "case": "A4 MTOW, full fuel",
+  "shape": [
+   25.84750319367148,
+   [
+    [
+     "26.2 Hz mode",
+     1.0
+    ],
+    [
+     "aileronL",
+     0.6
+    ],
+    [
+     "aileronR",
+     0.51
+    ],
+    [
+     "26.7 Hz mode",
+     0.37
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 25.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 118.75,
+  "case": "A1 light, no fuel",
+  "shape": [
+   29.332625269917504,
+   [
+    [
+     "30.0 Hz mode",
+     1.0
+    ],
+    [
+     "aileronR",
+     0.68
+    ],
+    [
+     "aileronL",
+     0.61
+    ],
+    [
+     "25.6 Hz mode",
+     0.08
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 30.0,
+  "bal": 0.9,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 999.0,
+  "case": null,
+  "shape": null
+ },
+ {
+  "f": 1.5,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 176.875,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 3.25,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 175.625,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 5.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 173.125,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 6.5,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 170.625,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 8.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 167.5,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 10.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 162.5,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 13.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 151.25,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 16.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 137.5,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 19.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 123.125,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 22.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 111.25,
+  "case": "A4 MTOW, full fuel",
+  "shape": [
+   25.702603029868637,
+   [
+    [
+     "26.2 Hz mode",
+     1.0
+    ],
+    [
+     "aileronL",
+     0.54
+    ],
+    [
+     "aileronR",
+     0.45
+    ],
+    [
+     "26.7 Hz mode",
+     0.36
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 25.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 119.375,
+  "case": "A1 light, no fuel",
+  "shape": null
+ },
+ {
+  "f": 30.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 0.8,
+  "V": 999.0,
+  "case": null,
+  "shape": null
+ },
+ {
+  "f": 6.5,
+  "bal": 1.0,
+  "gs": 0.03,
+  "gj": 0.8,
+  "V": 175.0,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 10.0,
+  "bal": 1.0,
+  "gs": 0.03,
+  "gj": 0.8,
+  "V": 168.125,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 16.0,
+  "bal": 1.0,
+  "gs": 0.03,
+  "gj": 0.8,
+  "V": 148.75,
+  "case": "A4 MTOW, full fuel",
+  "shape": [
+   23.68243311140924,
+   [
+    [
+     "26.1 Hz mode",
+     1.0
+    ],
+    [
+     "26.2 Hz mode",
+     0.7
+    ],
+    [
+     "aileronR",
+     0.62
+    ],
+    [
+     "24.1 Hz mode",
+     0.28
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 6.5,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 1.0,
+  "V": 190.625,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ },
+ {
+  "f": 10.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 1.0,
+  "V": 184.375,
+  "case": "A4 MTOW, full fuel",
+  "shape": [
+   24.243196749667263,
+   [
+    [
+     "28.4 Hz mode",
+     1.0
+    ],
+    [
+     "24.1 Hz mode",
+     0.82
+    ],
+    [
+     "28.8 Hz mode",
+     0.72
+    ],
+    [
+     "29.7 Hz mode",
+     0.61
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 16.0,
+  "bal": 1.0,
+  "gs": 0.01,
+  "gj": 1.0,
+  "V": 161.25,
+  "case": "A4 MTOW, full fuel",
+  "shape": null
+ }
+]

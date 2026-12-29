@@ -1,4 +1,4 @@
-// 2026: seven problems on land, one at sea. Every number here is the one in the CV.
+// 2026: eight problems on land, one at sea. Every number here is the one in the CV.
 import { Sprite, dawn } from './world.js';
 import { Arena, ease } from './battle.js';
 import { $, say, choose, hush, wait, tween, sfx } from './ui.js';
@@ -149,10 +149,44 @@ export class Watch extends Arena {
       await new Promise(done => P.querySelector('.go').onclick = () => { const c = sum(a, b), w = b - a + 1; if (c < .8) { sfx('no'); n.textContent = `Only ${(c * 10).toFixed(1)} in 10. Puingpong would love that window. Make it wider.`; } else if (w > best + 2) { sfx('no'); n.textContent = `True, but ${w / 2} hours long. The newsreader fell asleep. ${best / 2} is possible.`; } else done(); }); shut(); sfx('ok'); await this.hit(m0 * (1 - (i + 1) / R.length * .85)); await say('', ['Honest, and short enough to print. Then the clock moved, and some of those falls did not happen.', 'The window got a new shape. Every hour it stays up is also information.', 'Eight in ten. You also just said, out loud, that two in ten will surprise you.'][i]); }
   }
 }
+// Three parts of an amphibian against a full gust. Each step: label, share of its strength used at ultimate load, added kilograms. Floats: pairs of flooded compartments that tip it over.
+const PARTS = [
+  ['The wing', 'Plate thickness, against the finished study', [['82%', 123, 0], ['88%', 109, 23], ['94%', 97, 46], ['100%', 87, 69], ['106%', 78, 92], ['112%', 71, 115]], 'The wing bent, thought about it, and came back.'],
+  ['The tailplane', 'Plate thickness', [['1.4 mm', 207, 0], ['1.6 mm', 138, 9], ['1.8 mm', 109, 18], ['2.0 mm', 89, 26], ['2.2 mm', 75, 35], ['2.4 mm', 65, 44]], 'The tail held on. It is small, and it was the last thing I checked.'],
+  ['The floats', 'Watertight compartments in each float, two of them flooded', [['4', 6, 0, 6], ['6', 7, 12, 15], ['8', 5, 24, 28], ['10', 3, 36, 45], ['10 and foam', 0, 80, 45]], 'Two compartments full of sea, and it is still the right way up.']];
+export class Gust extends Arena {
+  constructor() { super(26, pet('komodock', 96, 92, 22), foe('anginjak', 112, 112, 23), ['Anginjak', 'Steps on whatever is highest', 'Wind left']); }
+  async run() {
+    const me = this.me; await this.open(['', 'Anginjak came in over the sea. It wiped its foot first. Then it stepped on the airport.'], [me, 'This is Komodock, a Komodo dragon with two floats and a rivet gun. "Angin" is wind, "injak" is to step on something. I put an amphibious aircraft for Labuan Bajo through the rules for small aircraft, and this was the worst day it had.', 'heart', 1]);
+    const p = await this.pick('A gust this strong may never come. How strong do we build?', 'Strong enough for anything.', 'As strong as the rule asks, and still light enough to fly.'); this.now = await this.catIn(p);
+    if (!p) { await say('Ideya', 'Ideya built an aircraft that survives anything. It has survived the runway for three days now.', 'ideya'); await say(me, 'Every kilo of plate is a kilo of passenger. So we find the point where it holds, and stop there.', 'heart', 1); } else { await say('Nyata', 'Nyata weighed every rivet. Then he sat on the scale, and we had to start again.', 'nyata'); await say(me, 'Right. Thick enough to hold, and not one step more without a reason.', 'heart', 1); }
+    close(this); await this.shop(); this.glee = true; sfx('win'); this.bar(.06); await say(me, 'In my study the wing kept one more step than it needed here, because metal also gets tired. The tail failed on the first drawing, and I only saw it late. That one is on the first page of the report.', 'heart', 2); await say('', 'Anginjak ran out of wind. It took its boot off and sat down. Nice foot.'); return p;
+  }
+  // The lightest step that holds, for each part. The aircraft is drawn from behind.
+  async shop() {
+    await say('', 'Three parts. Pick a step, then let Anginjak blow. It has to hold, and it should not be heavier than it needs to be.'); const m0 = this.mess, N = PARTS.length;
+    for (let i = 0; i < N; i++) { const [name, what, S, bye] = PARTS[i], sea = i == 2, best = S.findIndex(s => sea ? !s[1] : s[1] <= 100); let k = 0, t0 = performance.now(), blow = 0, bend = 0, broke = false, on = true;
+      const P = panel(`<header><b>${name}</b><small>${i + 1} of ${N}</small></header><canvas width="320" height="150" aria-label="The aircraft seen from behind"></canvas><div class="span"><label style="grid-column:1/-1">${what}<input type="range" min="0" max="${S.length - 1}" value="0"></label></div><p id="gn"></p><button class="btn go">Let it blow</button>`), g = P.querySelector('canvas').getContext('2d'), I = P.querySelector('input'), G = P.querySelector('.go'), n = $('gn');
+      const up = () => { k = +I.value; broke = false; I.setAttribute('aria-valuetext', S[k][0]); n.textContent = `${S[k][0]}${sea ? ' compartments' : ''}, ${S[k][2] ? `${S[k][2]} kg heavier` : 'as light as it gets'}`; }; I.oninput = () => { up(); sfx('talk'); }; up();
+      const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+      const span = (s, x0, y0, half, th, load, snap) => { const b = load * half * .34; for (let j = 0; j < half; j += 2) { const q = j / half; let x = x0 + s * j, y = y0 - b * q * q; if (snap && q > .48) y = y0 - b * .23 + (q - .48) * half * .9 + snap * 46; const hot = Math.max(0, 1 - q) * load; px(x, y, 2, th, '#dfe5f2'); px(x, y + th - 1, 2, 1, hot > .55 ? '#ff6b5e' : '#8790aa'); } };
+      const paint = t => { if (!on) return; const T = (t - t0) / 1000, use = S[k][1], hold = sea ? !use : use <= 100, L = blow * (1 + Math.sin(T * 21) * .06), snap = broke ? Math.min(1, (t - broke) / 500) : 0; g.fillStyle = '#0d1a33'; g.fillRect(0, 0, 320, 150);
+        for (let j = 0; j < 26; j++) { const v = 26 + 230 * blow, x = 320 - (T * v * (.6 + j % 5 * .14) + j * 71) % 360, y = (j * 37) % 118; px(x, y, 6 + blow * 22, 1, blow > .3 ? '#a9cbe8' : '#2c4478'); }
+        const wet = sea ? 108 : 132; g.save(); const cx = 160, cy = sea ? 74 : 72 - L * 6; g.translate(cx, cy); if (sea) g.rotate(L * (hold ? .13 : .13 + snap * 1.5)); if (sea && !hold) g.translate(0, snap * 16); g.translate(-cx, -cy);
+        const wing = i == 0 ? L * (use / 100) * .8 : L * .3, tail = i == 1 ? L * (use / 100) * .85 : L * .2;
+        px(cx - 1, cy - 44, 3, 40, '#b7c0d8'); for (const s of [-1, 1]) { span(s, cx + (s > 0 ? 2 : -2), cy - 33, 34, 3, tail, i == 1 && s > 0 ? snap : 0); span(s, cx + s * 8, cy - 9, 118, 4, wing, i == 0 && s > 0 ? snap : 0); px(cx + s * 38 - 5, cy - 9 - wing * 4, 10, 11, '#8790aa'); px(cx + s * 38 - 1, cy - 20 - wing * 4, 2, 32, '#5c6380'); px(cx + s * 26 - 7, cy + 24, 14, 11, '#b7c0d8'); px(cx + s * 26 - 7, cy + 31, 14, 2, '#1a5cac'); g.strokeStyle = '#8790aa'; g.beginPath(); g.moveTo(cx + s * 7, cy + 7); g.lineTo(cx + s * 26, cy + 25); g.stroke(); }
+        g.fillStyle = '#dfe5f2'; g.beginPath(); g.ellipse(cx, cy, 12, 13, 0, 0, 7); g.fill(); g.fillStyle = '#8790aa'; g.beginPath(); g.ellipse(cx, cy + 5, 11, 7, 0, 0, 7); g.fill(); g.restore();
+        if (sea) { g.fillStyle = '#1f6f93e6'; g.fillRect(0, wet, 320, 150 - wet); for (let j = 0; j < 20; j++) px(j * 17 + Math.sin(T * 2 + j) * 4, wet + 4 + j % 4 * 8, 8, 1, '#7ad6c3'); }
+        requestAnimationFrame(paint); }; requestAnimationFrame(paint);
+      await new Promise(done => G.onclick = async () => { G.disabled = I.disabled = true; const use = S[k][1], hold = sea ? !use : use <= 100; sfx('hit'); n.textContent = 'Anginjak takes a breath.'; await tween(calm ? 200 : 900, q => blow = ease(q)); if (!hold) { broke = performance.now(); sfx('no'); } await wait(calm ? 200 : 700); const b1 = blow; tween(500, q => { if (!broke) blow = b1 * (1 - q); });
+        if (!hold) n.textContent = sea ? `Over it goes. ${use} of the ${S[k][3]} ways to flood two compartments tip it. ${k == 3 ? 'So close. What floats and is not a wall?' : 'More walls.'}` : `Snapped. It needed ${use}% of the strength it has. Thicker.`; else if (k > best + 1) { sfx('no'); n.textContent = `It held. It is also ${S[k][2] - S[best][2]} kg heavier than it needs to be. Somebody's luggage is staying home.`; } else { done(); return; } G.disabled = I.disabled = false; });
+      sfx('ok'); await wait(500); on = false; shut(); await this.hit(m0 * (1 - (i + 1) / N * .85)); await say('', bye); }
+  }
+}
 export class Natuna extends Arena {
   constructor() {
     super(26, pet('orbitern', 104, 72, 23), foe('gelapung', 168, 132, 27), ['Gelapung', 'Dark, and afloat', 'Fog left'], true); this.by = 1.1; this.tint = { v: 0 };
-    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1], ['d_jalist', 84, 88, 1], ['d_tarsiaga', 84, 94, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
+    this.crew = [['sortie', 96, 96, 5], ['timbangi', 104, 96, 5], ['metamoria', 136, 104, 4], ['d_sigapi', 80, 80, 1], ['d_weevo', 80, 80, 1], ['d_moogas', 80, 80, 1], ['d_nimbowl', 80, 80, 1], ['d_jeradar', 88, 108, 1], ['d_jalist', 84, 88, 1], ['d_tarsiaga', 84, 94, 1], ['d_komodock', 96, 92, 1]].map(([n, w, h, c]) => { const s = new Sprite(n, w, h, c, 1, { px: 34, tilt: -.08 }); s.visible = false; this.scene.add(s); return s; });
     this.boat = new Sprite('boat', 56, 44, 2, 1, { px: 17, tilt: -.08 }).cell(1, 0); this.boat.visible = false; this.scene.add(this.boat); this.extra.push(t => { this.boat.position.set(this.fx, Math.sin(t * 1.3) * .1 - .1, this.fz); this.crew.forEach((s, i) => { if (s.visible && s.cols > 1) s.cell(Math.floor(t * 5 + i) % 4, 0); }); });
   }
   async run() {
@@ -182,9 +216,9 @@ export class Natuna extends Arena {
   }
   async friends() {
     const n = this.crew.length, tall = this.tall; await say('', 'Then somebody rolled up behind us. And somebody else. Everyone you met since 2023.');
-    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -2.05 + (i % 5) * 1.02 : -4.9 + i * 1.12, z = tall ? 7.4 + (i > 4) * 2.6 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .64 : .68); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
+    await Promise.all(this.crew.map(async (s, i) => { await wait(i * 130); const x = tall ? -2.05 + (i % 5) * 1.02 : -5.3 + i * 1.02, z = tall ? 7 + (i / 5 | 0) * 2.2 : 2.9 + (i % 2) * .6; s.visible = true; s.scale.setScalar(tall ? .64 : .68); s.home = [x, z]; await this.arc(s, -14, 1, z, x, 0, z, 1.4, 700); sfx('talk'); }));
     const go = async (L, line, v) => { await say('', line); for (const i of L) { const s = this.crew[i], [x, z] = s.home; await this.arc(s, x, 0, z, this.fx - 1, 1.6, this.fz + 1.4, 1.2, 260); sfx('hit'); tween(200, k => this.shake = (1 - k) * .25); this.arc(s, this.fx - 1, 1.6, this.fz + 1.4, x, 0, z, 1, 320); await wait(120); } await this.hit(v); };
-    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course.', .21); await go([8, 9], 'Jalist had it all on paper. Tarsiaga had not slept since Wednesday, and saw it first.', .18);
+    await go([0, 1], 'Sortie sorted the echoes. Timbangi weighed how sure we were.', .46); await go([2, 3], 'Metamoria explained why. Sigapi checked who was talking.', .32); await go([4, 5], 'Weevo and Moogas kept the lights on.', .25); await go([6, 7], 'Nimbowl marked every place we could not see. Jeradar kept everybody on course.', .21); await go([8, 9], 'Jalist had it all on paper. Tarsiaga had not slept since Wednesday, and saw it first.', .19); await go([10], 'Komodock put two more rivets in the pier. Nobody had asked.', .18);
   }
   async dawn() { this.glee = true; sfx('win'); await say('', 'Orbitern came over the horizon one more time.'); document.querySelector('.foe .bar i').style.width = 0; await tween(1300, k => { dawn(this.scene, this.sun, k); this.mess = .18 - .63 * ease(k); }); this.foe.visible = false; this.boat.visible = true; this.boat.scale.setScalar(this.tall ? .8 : 1); await say('', 'Under all that dark there was a boat. Maybe its radio broke. Maybe not. Nobody knows yet, but now somebody knows where to ask.'); }
 }

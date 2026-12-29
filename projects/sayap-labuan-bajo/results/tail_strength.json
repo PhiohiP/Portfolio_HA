@@ -1,0 +1,52 @@
+{
+ "twist_factor": 0.3781570991481889,
+ "tailplane, design plate": {
+  "plate_mm": 2.4,
+  "stress": 164.6345352871064,
+  "allowable": 252.91416218253093,
+  "margin": 0.5362157261930103,
+  "plate_needed_mm": 1.8794047419214228
+ },
+ "tailplane": {
+  "load": 51929.50534653432,
+  "M": 43647.64458006118,
+  "arm": 1.6810344827586208,
+  "plate_mm": 1.4,
+  "stress": 282.23063192075375,
+  "allowable": 136.43061456607373,
+  "margin": -0.5165988410344436,
+  "plate_needed_mm": 1.8794047419214228
+ },
+ "unsymmetrical_roll": 8909.496676425564,
+ "fin, rudder kick at VA": {
+  "load": 21757.659611949537,
+  "M": 44728.42573751677,
+  "arm": 1.646267553584627,
+  "plate_mm": 1.6,
+  "stress": 101.50786523583145,
+  "allowable": 178.1946788833378,
+  "margin": 0.7554765679422104,
+  "plate_needed_mm": 1.3413333327793517
+ },
+ "fin, commuter sideslip estimate at VD": {
+  "load": 59722.46878813222,
+  "M": 107228.65926229823,
+  "arm": 1.646267553584627,
+  "plate_mm": 1.6,
+  "stress": 243.34753826774283,
+  "allowable": 178.1946788833378,
+  "margin": -0.2677358474558337,
+  "plate_needed_mm": 1.8610249899885183
+ },
+ "fin, commuter sideslip estimate, design plate": {
+  "plate_mm": 2.4,
+  "stress": 162.23169217849525,
+  "allowable": 252.91416218253093,
+  "margin": 0.558968896806318,
+  "plate_needed_mm": 1.8610249899885183
+ },
+ "aft_fuselage_lateral": {
+  "rudder_kick": 177092.77771752665,
+  "sideslip": 486100.8986476625
+ }
+}

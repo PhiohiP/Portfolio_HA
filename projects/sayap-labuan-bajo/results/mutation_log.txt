@@ -1,0 +1,148 @@
+Planted errors, 29 December 2026. Command: PYTHONPATH=. python tests/mutation.py
+First full run, 67 errors: 64 caught, 3 missed.
+caught  loads 23.341 mass ratio with sea level density
+caught  loads drop pull-up pitch rate
+caught  loads sign of zero-lift angle
+caught  loads sign of section moment
+caught  loads sign of body heave incidence in gust
+caught  loads drop inertia in gust station loads
+caught  loads engine missing from wing station loads
+caught  loads gust ft/s used as m/s
+caught  loads pressure exponent for density
+caught  aircraft safety factor 1.5 dropped in sizing
+caught  aircraft shear modulus 27 to 37 GPa
+caught  aircraft box height factor
+caught  aircraft plunge wash sign
+caught  aircraft wing CG ahead of the elastic axis
+caught  water twin float weight not halved
+caught  water bottom pressure constant x10
+caught  water pi missing in added mass
+caught  fatigue ksi unit wrong by 10
+caught  fatigue stress ratio exponent
+caught  fatigue double crack instead of single
+caught  fatigue once-per-flight stress search clipped
+caught  fatigue negative half cycle dropped
+caught  controls balance effect halved
+caught  controls sign of control inertia coupling
+caught  propeller gyroscopic coupling dropped
+caught  flutter extra half in Nyquist aerodynamics
+caught  hydro CG height ignored
+caught  hydro deck shape
+caught  ground roll moment sign in float loads
+caught  ground modal stiffness sign
+MISSED  ground kg used as lb in drag factor
+caught  part23 VD factor
+caught  part23 manoeuvre factor constant
+caught  halfwing mirror image sign
+caught 33 of 34
+caught  beamfe bending planes swapped
+caught  loads Mach not used in the pressure factor
+caught  loads aileron boxes one too many
+caught  loads gust chord in metres
+caught  loads pitching moment of the body dropped
+caught  loads gust penetration delay dropped
+caught  aircraft plate reserve dropped
+caught  aircraft fuel mass on one wing only
+caught  panel end fixity 1.5 to 4
+caught  panel crippling exponent
+caught  panel effective width coefficient
+caught  water deadrise exponent
+caught  water unsymmetrical distribution factor k2
+caught  water impact trim correction sign
+caught  fatigue mean stress ignored
+caught  fatigue crack constant
+caught  fatigue gust exceedance per kilometre
+caught  controls control inertia halved
+caught  controls rotation wash dropped
+caught  controls hinge stiffness ignores frequency squared
+caught  controls density at altitude ignored
+MISSED  hydro foam ignored
+caught  hydro float spacing doubled
+caught  data/m_env.npz stored bending envelope 5% low
+caught  aero reduced frequency table back to 2
+caught  scripts/31_flaps_controls.py landing flap limb of the flap speed dropped
+caught  scripts/09_loads.py 20,000 ft left out
+caught  sim/web/study.json simulator gust factor from another case
+MISSED  panel stringer twist factor ignored
+caught  results/strength.json stored margins from the formulas alone
+caught  loads modes back to 20
+caught  results/tail_engine.json rudder load stale
+caught  compliance/REPORT.md number not updated after a rerun
+caught 31 of 33
+
+Three tests were added. The three missed errors, run again after checking that the unchanged copy passes:
+caught  ground kg used as lb in drag factor
+caught  hydro foam ignored
+caught  panel stringer twist factor ignored
+
+Full rerun of all 67 on 29 December 2026 with the tests of phase 14 added. It ran in four parts, because the machine restarted once, on unchanged code:
+caught  loads 23.341 mass ratio with sea level density
+caught  loads drop pull-up pitch rate
+caught  loads sign of zero-lift angle
+caught  loads sign of section moment
+caught  loads sign of body heave incidence in gust
+caught  loads drop inertia in gust station loads
+caught  loads engine missing from wing station loads
+caught  loads gust ft/s used as m/s
+caught  loads pressure exponent for density
+caught  aircraft safety factor 1.5 dropped in sizing
+caught  aircraft shear modulus 27 to 37 GPa
+caught  aircraft box height factor
+caught  aircraft plunge wash sign
+caught  aircraft wing CG ahead of the elastic axis
+caught  water twin float weight not halved
+caught  water bottom pressure constant x10
+caught  water pi missing in added mass
+caught  fatigue ksi unit wrong by 10
+caught  fatigue stress ratio exponent
+caught  fatigue double crack instead of single
+caught  fatigue once-per-flight stress search clipped
+caught  fatigue negative half cycle dropped
+caught  controls balance effect halved
+caught  controls sign of control inertia coupling
+caught  propeller gyroscopic coupling dropped
+caught  flutter extra half in Nyquist aerodynamics
+caught  hydro CG height ignored
+caught  hydro deck shape
+caught  ground roll moment sign in float loads
+caught  ground modal stiffness sign
+caught  part23 VD factor
+caught  loads Mach not used in the pressure factor
+caught  loads aileron boxes one too many
+caught  loads gust chord in metres
+caught  loads pitching moment of the body dropped
+caught  loads gust penetration delay dropped
+caught  aircraft plate reserve dropped
+caught  aircraft fuel mass on one wing only
+caught  panel end fixity 1.5 to 4
+caught  panel crippling exponent
+caught  panel effective width coefficient
+caught  water deadrise exponent
+caught  water unsymmetrical distribution factor k2
+caught  water impact trim correction sign
+caught  fatigue mean stress ignored
+caught  fatigue crack constant
+caught  fatigue gust exceedance per kilometre
+caught  controls control inertia halved
+caught  controls rotation wash dropped
+caught  controls hinge stiffness ignores frequency squared
+caught  controls density at altitude ignored
+caught  hydro float spacing doubled
+caught  data/m_env.npz stored bending envelope 5% low
+caught  aero reduced frequency table back to 2
+caught  scripts/31_flaps_controls.py landing flap limb of the flap speed dropped
+caught  scripts/09_loads.py 20,000 ft left out
+caught  sim/web/study.json simulator gust factor from another case
+caught  results/strength.json stored margins from the formulas alone
+caught  loads modes back to 20
+caught  results/tail_engine.json rudder load stale
+caught  compliance/REPORT.md number not updated after a rerun
+caught  ground kg used as lb in drag factor
+caught  hydro foam ignored
+caught  part23 manoeuvre factor constant
+caught  halfwing mirror image sign
+caught  beamfe bending planes swapped
+caught  panel stringer twist factor ignored
+caught 67 of 67
+
+Three tests were added after this rerun; no code in vac/ changed.

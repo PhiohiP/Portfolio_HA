@@ -1,0 +1,9 @@
+LoadsKernel==2026.12
+PanelAero==2025.8
+numpy==1.26.4
+scipy==1.17.1
+h5py
+matplotlib
+pytest
+openpyxl
+markdown

@@ -1,0 +1,9 @@
+{
+ "name": "N219-class twin-float amphibian",
+ "mtow_kg": 7030, "mlw_kg": 6940, "light_kg": 5079, "wing_area_m2": 41.5, "span_m": 19.5, "passengers": 19,
+ "vso_kt": 59, "clmax_clean": 1.6, "assumed": ["clmax_clean"],
+ "gear": "retractable amphibian", "wing_bracing": "cantilever", "tail": "fin-mounted", "engines": "twin turboprop, on the wing",
+ "nose_or_tail_wheel": "nose", "pressurised": false, "skis": false, "canard": false, "winglets_or_outboard_fins": false, "speed_brakes": false, "slots_or_spoilers": false,
+ "floats": {"count": 2, "volume_each_m3": 6.8, "deadrise_deg": 20, "auxiliary": false},
+ "source": "model/SOURCES.md"
+}

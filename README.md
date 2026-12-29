@@ -6,6 +6,7 @@ My portfolio: a small game that walks through 2023 to 2026, and a CV in the same
 |---|---|
 | [`index.html`](index.html), [`game/`](game) | The game. Four chapters, one battle per project, plain JavaScript and three.js |
 | [`cv.html`](cv.html) | The CV, with a small working system beside each project |
+| [`projects/sayap-labuan-bajo`](projects/sayap-labuan-bajo) | A simulated loads and structures study of an N219-class amphibian against Part 23: Python code, compliance matrix, report, and an aircraft you take apart, fix and fly |
 | [`projects/jatuh-sampit`](projects/jatuh-sampit) | Two rocket stages that fell on Indonesia: 1,000 simulated futures each, a neural network tested on December 2026 re-entries, and a 3D story where you have the watch |
 | [`projects/nadi-denpasar`](projects/nadi-denpasar) | What a check-in outage would do to Bali's airport: a walkable 3D world, a queue model set from the September 2025 attack in Europe, and the analysis |
 | [`projects/langit-jakarta`](projects/langit-jakarta) | GPS quality over Jakarta in 2026, from real flight data: 3D replay, ride along, a small controller game and the analysis |

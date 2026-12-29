@@ -1,0 +1,404 @@
+[
+ {
+  "file": "loads",
+  "change": "23.341 mass ratio with sea level density",
+  "old": "rho = atmos(h)[0]*.00194032; ws",
+  "new": "rho = atmos(0.)[0]*.00194032; ws"
+ },
+ {
+  "file": "loads",
+  "change": "drop pull-up pitch rate",
+  "old": "wq = G0*(n-1)/Vt if n else -G0/Vt",
+  "new": "wq = 0."
+ },
+ {
+  "file": "loads",
+  "change": "sign of zero-lift angle",
+  "old": "np.radians(INC-AL0)",
+  "new": "np.radians(INC+AL0)"
+ },
+ {
+  "file": "loads",
+  "change": "sign of section moment",
+  "old": "CM0 = -.084",
+  "new": "CM0 = .084"
+ },
+ {
+  "file": "loads",
+  "change": "sign of body heave incidence in gust",
+  "old": "-np.outer(bd, P[6*L.nb+2])",
+  "new": "np.outer(bd, P[6*L.nb+2])"
+ },
+ {
+  "file": "loads",
+  "change": "drop inertia in gust station loads",
+  "old": "+s.S@Fg[i])-SM@Xq[i]*p*p",
+  "new": "+s.S@Fg[i])"
+ },
+ {
+  "file": "loads",
+  "change": "engine missing from wing station loads",
+  "old": "out = ids[j+1:]+(eng[sd] if Y[j] < ye-1e-6 else [])",
+  "new": "out = ids[j+1:]"
+ },
+ {
+  "file": "loads",
+  "change": "gust ft/s used as m/s",
+  "old": "U = Ude*FPS*",
+  "new": "U = Ude*"
+ },
+ {
+  "file": "loads",
+  "change": "pressure exponent for density",
+  "old": "*(T/288.15)**4.2559, np",
+  "new": "*(T/288.15)**5.2559, np"
+ },
+ {
+  "file": "aircraft",
+  "change": "safety factor 1.5 dropped in sizing",
+  "old": "N = 1.5*M/(h*w)",
+  "new": "N = 1.0*M/(h*w)"
+ },
+ {
+  "file": "aircraft",
+  "change": "shear modulus 27 to 37 GPa",
+  "old": "G_AL, RHO_AL = 72e9, 27e9",
+  "new": "G_AL, RHO_AL = 72e9, 37e9"
+ },
+ {
+  "file": "aircraft",
+  "change": "box height factor",
+  "old": "h, w = .85*p['tc']*c, p['box_w']*c; teq",
+  "new": "h, w = 1.0*p['tc']*c, p['box_w']*c; teq"
+ },
+ {
+  "file": "aircraft",
+  "change": "plunge wash sign",
+  "old": "return X1@R, -Nd@Z['j'], Nd@Z['l']",
+  "new": "return X1@R, Nd@Z['j'], Nd@Z['l']"
+ },
+ {
+  "file": "aircraft",
+  "change": "wing CG ahead of the elastic axis",
+  "old": "a+np.array([(p['wing_cg']-p['ea'])*c, 0, 0])",
+  "new": "a-np.array([(p['wing_cg']-p['ea'])*c, 0, 0])"
+ },
+ {
+  "file": "water",
+  "change": "twin float weight not halved",
+  "old": "W_kg*LB/(2 if twin else 1)",
+  "new": "W_kg*LB"
+ },
+ {
+  "file": "water",
+  "change": "bottom pressure constant x10",
+  "old": ".00213*k*vs1**2/t",
+  "new": ".0213*k*vs1**2/t"
+ },
+ {
+  "file": "water",
+  "change": "pi missing in added mass",
+  "old": "c = corr*phi*RHO_W*np.pi*",
+  "new": "c = corr*phi*RHO_W*"
+ },
+ {
+  "file": "fatigue",
+  "change": "ksi unit wrong by 10",
+  "old": "KSI = 6.894757e6",
+  "new": "KSI = 6.894757e5"
+ },
+ {
+  "file": "fatigue",
+  "change": "stress ratio exponent",
+  "old": "gamma=.68",
+  "new": "gamma=.32"
+ },
+ {
+  "file": "fatigue",
+  "change": "double crack instead of single",
+  "old": "return .6762+.8733/(.3245+a/r)",
+  "new": "return .9439+.6865/(.2772+a/r)"
+ },
+ {
+  "file": "fatigue",
+  "change": "once-per-flight stress search clipped",
+  "old": "lo, hi = s1, s1+max(dgp, dmp)*1.5",
+  "new": "lo, hi = s1, s1+max(dgp, dmp)*.2"
+ },
+ {
+  "file": "fatigue",
+  "change": "negative half cycle dropped",
+  "old": "out.append((s1+f*dp, s1-fn*dn, n, q))",
+  "new": "out.append((s1+f*dp, s1, n, q))"
+ },
+ {
+  "file": "controls",
+  "change": "balance effect halved",
+  "old": "S *= 1-bal",
+  "new": "S *= 1-.5*bal"
+ },
+ {
+  "file": "controls",
+  "change": "sign of control inertia coupling",
+  "old": "r -= S*wh+J*wp",
+  "new": "r += S*wh+J*wp"
+ },
+ {
+  "file": "propeller",
+  "change": "gyroscopic coupling dropped",
+  "old": "G[2, 5] = -L; G[3, 4] = L",
+  "new": "G[2, 5] = 0; G[3, 4] = 0"
+ },
+ {
+  "file": "flutter",
+  "change": "extra half in Nyquist aerodynamics",
+  "old": "self.K - q * Q)",
+  "new": "self.K - .5 * q * Q)"
+ },
+ {
+  "file": "hydro",
+  "change": "CG height ignored",
+  "old": "Q = P-[cg[0], 0, cg[1]]",
+  "new": "Q = P-[cg[0], 0, 0*cg[1]]"
+ },
+ {
+  "file": "hydro",
+  "change": "deck shape",
+  "old": "top-s.rnd*H*(yy/w)**2",
+  "new": "top-s.rnd*H*abs(yy/w)"
+ },
+ {
+  "file": "ground",
+  "change": "roll moment sign in float loads",
+  "old": "F[6*i+3] += m[0]/2",
+  "new": "F[6*i+3] -= m[0]/2"
+ },
+ {
+  "file": "ground",
+  "change": "modal stiffness sign",
+  "old": "-2*zeta*w*vs-w*w*xs",
+  "new": "-2*zeta*w*vs+w*w*xs"
+ },
+ {
+  "file": "part23",
+  "change": "VD factor",
+  "old": "_taper(ws, 1.40, 1.35)",
+  "new": "_taper(ws, 1.40, 1.20)"
+ },
+ {
+  "file": "part23",
+  "change": "manoeuvre factor constant",
+  "old": "n = min(3.8, 2.1 + 24000 / (W + 10000))",
+  "new": "n = min(3.8, 2.1 + 24000 / (W + 1000))"
+ },
+ {
+  "file": "halfwing",
+  "change": "mirror image sign",
+  "old": "img*Q[:, r][:, :, mir]",
+  "new": "-img*Q[:, r][:, :, mir]"
+ },
+ {
+  "file": "beamfe",
+  "change": "bending planes swapped",
+  "old": "((EIv, 2, 4, -1), (EIh, 1, 5, 1))",
+  "new": "((EIh, 2, 4, -1), (EIv, 1, 5, 1))"
+ },
+ {
+  "file": "loads",
+  "change": "Mach not used in the pressure factor",
+  "old": "np.sqrt(1-min(k, .9)**2)",
+  "new": "1."
+ },
+ {
+  "file": "loads",
+  "change": "aileron boxes one too many",
+  "old": "(xw > AIL['xc'])",
+  "new": "(xw > AIL['xc']-.13)"
+ },
+ {
+  "file": "loads",
+  "change": "gust chord in metres",
+  "old": "c = PUB['S']/PUB['b']*3.2808399",
+  "new": "c = PUB['S']/PUB['b']"
+ },
+ {
+  "file": "loads",
+  "change": "pitching moment of the body dropped",
+  "old": "B = dict(alpha=s.nodal(Q@s.wa)+s.body()",
+  "new": "B = dict(alpha=s.nodal(Q@s.wa)"
+ },
+ {
+  "file": "loads",
+  "change": "gust penetration delay dropped",
+  "old": "np.exp(-1j*np.outer(w, x-x0)/s.Vt)",
+  "new": "np.exp(-0j*np.outer(w, x-x0)/s.Vt)"
+ },
+ {
+  "file": "aircraft",
+  "change": "plate reserve dropped",
+  "old": "teq = PLATE*np.maximum",
+  "new": "teq = np.maximum"
+ },
+ {
+  "file": "aircraft",
+  "change": "fuel mass on one wing only",
+  "old": "fy*fuel/2",
+  "new": "fy*fuel"
+ },
+ {
+  "file": "panel",
+  "change": "end fixity 1.5 to 4",
+  "old": "RIB, FIX = .375, 1.5",
+  "new": "RIB, FIX = .375, 4."
+ },
+ {
+  "file": "panel",
+  "change": "crippling exponent",
+  "old": "(.5*h/t)**.75",
+  "new": "(.5*h/t)**.5"
+ },
+ {
+  "file": "panel",
+  "change": "effective width coefficient",
+  "old": "1.7*ts*np.sqrt(E/s)",
+  "new": "2.7*ts*np.sqrt(E/s)"
+ },
+ {
+  "file": "water",
+  "change": "deadrise exponent",
+  "old": "/(np.tan(np.radians(beta))**(2/3)*W**(1/3))*k",
+  "new": "/(np.tan(np.radians(beta))**(1/3)*W**(1/3))*k"
+ },
+ {
+  "file": "water",
+  "change": "unsymmetrical distribution factor k2",
+  "old": ".75+1.25*",
+  "new": ".75+.25*"
+ },
+ {
+  "file": "water",
+  "change": "impact trim correction sign",
+  "old": "phi = 1-np.tan(tau)",
+  "new": "phi = 1+np.tan(tau)"
+ },
+ {
+  "file": "fatigue",
+  "change": "mean stress ignored",
+  "old": "m = max(alt/KSI, 1e-9), min(max(mean/KSI, 0), 30.)",
+  "new": "m = max(alt/KSI, 1e-9), 0."
+ },
+ {
+  "file": "fatigue",
+  "change": "crack constant",
+  "old": "*.9**((1-.68)*_m)",
+  "new": "*.9**((1-.68)*_m)*2"
+ },
+ {
+  "file": "fatigue",
+  "change": "gust exceedance per kilometre",
+  "old": "np.r_[P*nm, 0]",
+  "new": "np.r_[P*nm*1.852, 0]"
+ },
+ {
+  "file": "controls",
+  "change": "control inertia halved",
+  "old": "J = ms*(MASS['gyr']*cc)**2",
+  "new": "J = .5*ms*(MASS['gyr']*cc)**2"
+ },
+ {
+  "file": "controls",
+  "change": "rotation wash dropped",
+  "old": "d2 = np.where(on, dist(.75), 0.)",
+  "new": "d2 = np.where(on, 0., 0.)"
+ },
+ {
+  "file": "controls",
+  "change": "hinge stiffness ignores frequency squared",
+  "old": "kk[n+q] = I0*(2*np.pi*max(fb, .15))**2",
+  "new": "kk[n+q] = I0*(2*np.pi*max(fb, .15))"
+ },
+ {
+  "file": "controls",
+  "change": "density at altitude ignored",
+  "old": "s.sig = np.sqrt(1.225/s.rho)",
+  "new": "s.sig = 1."
+ },
+ {
+  "file": "hydro",
+  "change": "float spacing doubled",
+  "old": "y0 = FLOAT['spacing']/2",
+  "new": "y0 = FLOAT['spacing']"
+ },
+ {
+  "file": "data/m_env.npz",
+  "change": "stored bending envelope 5% low",
+  "old": "",
+  "new": ".95"
+ },
+ {
+  "file": "aero",
+  "change": "reduced frequency table back to 2",
+  "old": "K_FL = np.r_[K_TAB, 2.8, 4., 5.5]",
+  "new": "K_FL = K_TAB"
+ },
+ {
+  "file": "scripts/31_flaps_controls.py",
+  "change": "landing flap limb of the flap speed dropped",
+  "old": "max(1.4*vs1(W), 1.8*VSF)",
+  "new": "1.4*vs1(W)"
+ },
+ {
+  "file": "scripts/09_loads.py",
+  "change": "20,000 ft left out",
+  "old": "(0., 1829., 3658., 6096.)",
+  "new": "(0., 1829., 3658.)"
+ },
+ {
+  "file": "sim/web/study.json",
+  "change": "simulator gust factor from another case",
+  "old": "\"n\":4.0",
+  "new": "\"n\":3.5"
+ },
+ {
+  "file": "results/strength.json",
+  "change": "stored margins from the formulas alone",
+  "old": "\"compression\": [0.",
+  "new": "\"compression\": [1."
+ },
+ {
+  "file": "loads",
+  "change": "modes back to 20",
+  "old": "nm=40",
+  "new": "nm=20"
+ },
+ {
+  "file": "results/tail_engine.json",
+  "change": "rudder load stale",
+  "old": "\"rudder kick at VA\": 21",
+  "new": "\"rudder kick at VA\": 19"
+ },
+ {
+  "file": "compliance/REPORT.md",
+  "change": "number not updated after a rerun",
+  "old": "476 kNm",
+  "new": "463 kNm"
+ },
+ {
+  "file": "ground",
+  "change": "kg used as lb in drag factor",
+  "old": "k_drag(W_kg): return np.interp(W_kg*LB,",
+  "new": "k_drag(W_kg): return np.interp(W_kg,"
+ },
+ {
+  "file": "hydro",
+  "change": "foam ignored",
+  "old": "(0. if foam is None else np.asarray(foam, float)[c])",
+  "new": "0."
+ },
+ {
+  "file": "panel",
+  "change": "stringer twist factor ignored",
+  "old": "kcol*FIX*I",
+  "new": "FIX*I"
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "model": {
+  "flutter_free": 176.5625,
+  "flutter_3p25Hz": 175.0,
+  "root_gust_kNm": 476.06167035243357
+ },
+ "2.4 mm plates": {
+  "flutter_free": 176.5625,
+  "flutter_3p25Hz": 175.0,
+  "root_gust_kNm": 476.15692988012336
+ },
+ "added_mass_kg": 43.91510400000001,
+ "with the missing mass": {
+  "added_kg": 157.915104,
+  "root_gust_kNm": 482.22892548600583,
+  "flutter_3p25Hz": 175.3125
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "results/flutter.json": {
+  "script": "scripts/02_flutter_study.py",
+  "script_sha": "00a0601ebe805767",
+  "result_sha": "32ca59fb774d3cf3",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/trim.json": {
+  "script": "scripts/03_trim_check.py",
+  "script_sha": "dafa19a0e7910df3",
+  "result_sha": "1ea60d76d9e8b2ac",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/model.json": {
+  "script": "scripts/07_build_model.py",
+  "script_sha": "567275680661daca",
+  "result_sha": "c697a7fc7ab31be7",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "results/float.json": "a9fd59381cfa9838"
+  }
+ },
+ "results/load_cases.csv": {
+  "script": "scripts/09_loads.py",
+  "script_sha": "7e69d680f92427a9",
+  "result_sha": "bba216b8a65e7c28",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/loads.json": {
+  "script": "scripts/09_loads.py",
+  "script_sha": "7e69d680f92427a9",
+  "result_sha": "67719fb7ea33bc75",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/tail_engine.json": {
+  "script": "scripts/10_tail_engine.py",
+  "script_sha": "2b76bb30aaa559da",
+  "result_sha": "58edb263014d3f72",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/airfoil.json": {
+  "script": "scripts/12_airfoil.py",
+  "script_sha": "956cd955a708ed6d",
+  "result_sha": "1078f42de6b82497",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/water_ground.json": {
+  "script": "scripts/14_water_ground.py",
+  "script_sha": "ae7687a590e5c210",
+  "result_sha": "695ffddb115e677e",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/float.json": "a9fd59381cfa9838",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/float.json": {
+  "script": "scripts/15_float.py",
+  "script_sha": "aa52b6092160b2bc",
+  "result_sha": "a9fd59381cfa9838",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/strut_sensitivity.json": {
+  "script": "scripts/17_strut_sensitivity.py",
+  "script_sha": "71d0bc9f43aa773a",
+  "result_sha": "32822fc24fb87114",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae"
+  }
+ },
+ "results/n219_flutter_data.json": {
+  "script": "scripts/18_n219_flutter_data.py",
+  "script_sha": "51d4e9117b06e999",
+  "result_sha": "3a07b6ed56a667f0",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/flutter.json": "32ca59fb774d3cf3"
+  }
+ },
+ "results/full_flutter.json": {
+  "script": "scripts/19_flutter.py",
+  "script_sha": "cdd2997e22e45312",
+  "result_sha": "717e91750250a503",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/flutter.json": "32ca59fb774d3cf3",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/strength.json": {
+  "script": "scripts/20_strength.py",
+  "script_sha": "510012fa663df7ea",
+  "result_sha": "60635fdbce638dcd",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/fem.json": "6b300227778510d1",
+   "results/loads.json": "67719fb7ea33bc75",
+   "results/panel_layout.json": "fd79bf52f8fa9a83",
+   "results/water_ground.json": "695ffddb115e677e",
+   "scripts/33_panel_layout.py": "5ac1db9c3270d4e0"
+  }
+ },
+ "results/controls.json": {
+  "script": "scripts/22_controls.py",
+  "script_sha": "d3ba6f2d50fae88a",
+  "result_sha": "3a7459341765e9b0",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/fatigue.json": {
+  "script": "scripts/23_fatigue.py",
+  "script_sha": "e5a597ce302d1419",
+  "result_sha": "f8419a8b0df8cde0",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/aileron_band.json": {
+  "script": "scripts/24_aileron_band.py",
+  "script_sha": "646452f2651e8c0b",
+  "result_sha": "ed84a457cb2e4fa6",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/float_fix.json": {
+  "script": "scripts/26_float_fix.py",
+  "script_sha": "923a9cbed37f7d44",
+  "result_sha": "c5fa51330f2b0518",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "results/trim.json": "1ea60d76d9e8b2ac"
+  }
+ },
+ "results/uncertainty.json": {
+  "script": "scripts/30_uncertainty.py",
+  "script_sha": "21aef6b665f31156",
+  "result_sha": "e433ff91aa324b19",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/fatigue.json": "f8419a8b0df8cde0",
+   "results/fem.json": "6b300227778510d1",
+   "results/flutter.json": "32ca59fb774d3cf3",
+   "results/loads.json": "67719fb7ea33bc75",
+   "results/panel_layout.json": "fd79bf52f8fa9a83",
+   "results/strength.json": "60635fdbce638dcd",
+   "scripts/33_panel_layout.py": "5ac1db9c3270d4e0"
+  }
+ },
+ "results/flaps_controls.json": {
+  "script": "scripts/31_flaps_controls.py",
+  "script_sha": "45d831f69f777496",
+  "result_sha": "aceb6b61720187b4",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/loads.json": "67719fb7ea33bc75",
+   "results/tail_engine.json": "58edb263014d3f72"
+  }
+ },
+ "results/tail_strength.json": {
+  "script": "scripts/32_tail_strength.py",
+  "script_sha": "625dc1f49a4205af",
+  "result_sha": "12bebf989961be43",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "results/flaps_controls.json": "aceb6b61720187b4",
+   "results/panel_layout.json": "fd79bf52f8fa9a83",
+   "results/tail_engine.json": "58edb263014d3f72"
+  }
+ },
+ "results/panel_layout.json": {
+  "script": "scripts/33_panel_layout.py",
+  "script_sha": "5ac1db9c3270d4e0",
+  "result_sha": "fd79bf52f8fa9a83",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/fem.json": "6b300227778510d1",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/flutter_boxes.json": {
+  "script": "scripts/34_flutter_boxes.py",
+  "script_sha": "e7e1bcbd4316f03f",
+  "result_sha": "5bf73b772b30c4e1",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae"
+  }
+ },
+ "results/control_system.json": {
+  "script": "scripts/36_control_system.py",
+  "script_sha": "589aa44dfecf5461",
+  "result_sha": "89f79b447583ac72",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/flaps_controls.json": "aceb6b61720187b4"
+  }
+ },
+ "results/tail_plate_check.json": {
+  "script": "scripts/37_tail_plate_check.py",
+  "script_sha": "d4e9e08b2e9bf233",
+  "result_sha": "357fa2cdc98f33f8",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/load_cases.csv": "bba216b8a65e7c28",
+   "results/loads.json": "67719fb7ea33bc75",
+   "results/model.json": "c697a7fc7ab31be7",
+   "scripts/09_loads.py": "7e69d680f92427a9"
+  }
+ },
+ "results/tail_combined.json": {
+  "script": "scripts/39_tail_combined.py",
+  "script_sha": "35f4ede552b14ee5",
+  "result_sha": "e18ecad2f6e439e4",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "results/control_system.json": "89f79b447583ac72",
+   "results/flaps_controls.json": "aceb6b61720187b4",
+   "results/loads.json": "67719fb7ea33bc75",
+   "results/panel_layout.json": "fd79bf52f8fa9a83",
+   "results/tail_engine.json": "58edb263014d3f72",
+   "results/tail_strength.json": "12bebf989961be43",
+   "scripts/32_tail_strength.py": "625dc1f49a4205af"
+  }
+ },
+ "results/fem.json": {
+  "script": "fem/wingbox.py",
+  "script_sha": "a85b372226de5ed4",
+  "result_sha": "6b300227778510d1",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "data/m_env.npz": {
+  "script": "scripts/09_loads.py",
+  "script_sha": "7e69d680f92427a9",
+  "result_sha": "11279d0d20434aae",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {}
+ },
+ "results/water_deadrise_11.json": {
+  "script": "scripts/14_water_ground.py",
+  "script_sha": "ae7687a590e5c210",
+  "result_sha": "34638e97d75df429",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/float.json": "a9fd59381cfa9838",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ },
+ "results/water_deadrise_30.json": {
+  "script": "scripts/14_water_ground.py",
+  "script_sha": "ae7687a590e5c210",
+  "result_sha": "2a1f7734424eb4b1",
+  "solver_sha": "4f51754fc60d0fc8",
+  "inputs": {
+   "data/m_env.npz": "11279d0d20434aae",
+   "results/float.json": "a9fd59381cfa9838",
+   "results/loads.json": "67719fb7ea33bc75"
+  }
+ }
+}

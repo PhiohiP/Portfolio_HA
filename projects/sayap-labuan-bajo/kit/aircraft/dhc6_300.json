@@ -1,0 +1,10 @@
+{
+ "name": "DHC-6 Twin Otter Series 300, on wheels",
+ "mtow_kg": 5670, "mlw_kg": 5579, "light_kg": 3700, "wing_area_m2": 39.02, "span_m": 19.81, "passengers": 19,
+ "vso_kt": 58, "clmax_clean": 1.6, "assumed": ["vso_kt", "clmax_clean", "light_kg"],
+ "gear": "fixed", "wing_bracing": "strut", "tail": "fin-mounted", "engines": "twin turboprop, on the wing",
+ "nose_or_tail_wheel": "nose", "pressurised": false, "skis": false, "canard": false, "winglets_or_outboard_fins": false, "speed_brakes": false, "slots_or_spoilers": false,
+ "floats": null,
+ "published": {"VMO_kcas": 170},
+ "source": "EASA.IM.A.575 (Series 400: same span, area, weights, VMO); de Havilland Canada Series 300-G specification sheet"
+}

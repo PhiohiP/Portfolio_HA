@@ -1,0 +1,116 @@
+paragraph,title,requirement_paraphrase,applies,means_of_compliance,what_can_close_it,evidence,phase,status,note
+23.301(a),Loads,State strength requirements as limit and ultimate loads.,Yes,MC0,Analysis,SR-01 Static strength report,6,Open,
+23.301(b),Loads,"Balance air, ground and water loads with inertia of every mass item; distribute them realistically or conservatively.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.301(c),Loads,Include load redistribution when deflection changes it significantly.,Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.301(d),Loads,Optional simplified criteria (Appendix A).,To decide,,To decide,,,Open,The reference study marked this not applicable. Decide for this aircraft.
+23.302,Canard or tandem wing configurations,Canard or tandem wing loads.,No,,Not applicable,,,Closed: N/A,Conventional tail.
+23.303,Factor of safety,Apply a 1.5 factor of safety unless stated otherwise.,Yes,MC0,Analysis,SR-01 Static strength report,6,Open,
+23.305(a),Strength and deformation,No detrimental permanent deformation at limit load.,Yes,"MC2, MC5",Analysis + test,SR-01 Static strength report,6,Open,
+23.305(b),Strength and deformation,Carry ultimate load for 3 seconds.,Yes,"MC2, MC5",Analysis + test,SR-01 Static strength report,6,Open,
+23.307(a),Proof of structure,Prove strength for each critical case. Analysis alone only for structure where experience shows it is reliable; otherwise load tests.,Yes,"MC2, MC5",Analysis + test,SR-01 Static strength report,6,Open,
+23.307(b),Proof of structure,Test the parts that Subpart D names.,Yes,MC5,Test,Not produced: physical test,,Open,
+23.321,General,"Cover all critical altitudes, weights and loadings; include compressibility when significant.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.331,Symmetrical flight conditions,"Include balancing tail load, pitch inertia and mutual interference of surfaces.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.333(a),Flight envelope,Show strength everywhere on and inside the V-n envelope.,Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.333(b),Flight envelope,"Manoeuvre envelope: positive n to VD, negative n at VC falling to zero at VD.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.333(c),Flight envelope,"Gusts of 50 ft/s at VC, 25 at VD and, for commuter, 66 at VB, up to 20,000 ft. Shape length 25 mean chords.",Yes,MC2,Analysis,LR-02 Gust loads report,4,Open,
+23.335(a),Design airspeeds,VC at least k x sqrt(W/S); need not exceed 0.9 VH.,Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.335(b),Design airspeeds,"VD at least 1.25 VC and k x VC min, or a rational upset margin.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.335(c),Design airspeeds,VA at least VS x sqrt(n).,Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.335(d),Design airspeeds,VB from the stall line and the 66 ft/s gust line.,Yes,MC2,Analysis,LR-02 Gust loads report,4,Open,
+23.337,Limit maneuvering load factors,"Positive n from the weight formula, negative n 0.4 of it.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.341,Gust loads factors,Gust loads on each lifting surface; the rule gives a formula to use when no more rational analysis exists.,Yes,MC2,Analysis,LR-02 Gust loads report,4,Open,
+23.343(a),Design fuel loads,All fuel loads from zero to maximum.,Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.343(b),Design fuel loads,Set a maximum zero wing fuel weight.,Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.343(c),Design fuel loads,"Commuter reserve fuel case: zero wing fuel at 90% manoeuvre n and 85% gusts, also in fatigue and flutter.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.345,High lift devices,"Flaps down: n = 2.0 and 25 ft/s gusts at VF, plus head-on gust and slipstream.",Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.347,Unsymmetrical flight conditions,Unsymmetrical flight conditions follow 23.349 and 23.351.,Yes,MC0,Analysis,LR-01 Flight loads report,4,Open,
+23.349,Rolling conditions,"Rolling: 100/75 split in condition A, and aileron deflection at two thirds of n.",Yes,MC2,Analysis,LR-01 Flight loads report,4,Open,
+23.351,Yawing conditions,Yawing loads on the vertical tail.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.361,Engine torque,"Engine torque combined with flight loads, including turboprop malfunction cases.",Yes,MC2,Analysis,LR-06 Engine installation loads,4,Open,
+23.363,Side load on engine mount,Side load on engine mount: at least 1.33 or a third of n.,Yes,MC2,Analysis,LR-06 Engine installation loads,4,Open,
+23.365,Pressurized cabin loads,Pressurised cabin loads.,No,,Not applicable,,,Closed: N/A,Unpressurised cabin.
+23.367(a),Unsymmetrical loads due to engine failure,Engine failure loads for turboprops. Thrust decay and drag rise must rest on test or other engine-propeller data.,Yes,"MC2, MC4",Analysis + test,LR-06 Engine installation loads,4,Open,
+23.367(b),Unsymmetrical loads due to engine failure,Pilot corrective action not before 2 s after failure or maximum yaw rate.,Yes,MC2,Analysis,LR-06 Engine installation loads,4,Open,
+23.369,Rear lift truss,Rear lift truss.,To decide,,To decide,,,Open,The reference study marked this not applicable. Decide for this aircraft.
+23.371,Gyroscopic and aerodynamic loads,"Gyroscopic loads: yaw 2.5 rad/s, pitch 1.0 rad/s, n = 2.5, maximum continuous thrust.",Yes,MC2,Analysis,LR-06 Engine installation loads,4,Open,
+23.373,Speed control devices,Speed control devices.,No,,Not applicable,,,Closed: N/A,No speed control devices.
+23.391,Control surface loads,Conditions in which control surface loads act.,Yes,MC0,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.393,Loads parallel to hinge line,"Loads parallel to the hinge line (K = 24 vertical, 12 horizontal).",Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.395,Control system loads,Control system designed for 125% of hinge moments.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.397,Limit control forces and torques,Limit pilot forces.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.399,Dual control system,Dual controls: pilots opposed and together.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.405,Secondary control system,Secondary controls sized for likely pilot effort.,Yes,"MC1, MC2",Design data,Not produced: needs drawings and specifications,,Open,
+23.407,Trim tab effects,Trim tab effect where pilot effort limits the load.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.409,Tabs,Tabs sized for the worst speed and deflection.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.415,Ground gust conditions,Ground gust on controls.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.421,Balancing loads,Tail balancing loads across the envelope.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.423,Maneuvering loads,Tail manoeuvre loads.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.425,Gust loads,Tail gust loads.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.427,Unsymmetrical loads,Unsymmetrical tail loads.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.441,Maneuvering loads,Fin and rudder manoeuvre loads.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.443(a),Gust loads,Lateral gust on the fin at VC.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.443(b),Gust loads,"Commuter lateral gusts at VB, VC, VD and VF.",Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.445,Outboard fins or winglets,Outboard fins or winglets.,No,,Not applicable,,,Closed: N/A,No outboard fins or winglets.
+23.455,Ailerons,Aileron loads.,Yes,MC2,Analysis,LR-03 Control surface and tail loads,4,Open,
+23.459,Special devices,Special devices: loads from test data.,No,,Not applicable,,,Closed: N/A,No slots or spoilers.
+23.471,General,Balance ground reactions with inertia.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.473,Ground load conditions and assumptions,"Ground load assumptions: sink speed 7 to 10 ft/s, inertia factor at least 2.67.",Yes,"MC2, MC5",Analysis,LR-04 Ground loads report,5,Open,
+23.477,Landing gear arrangement,Landing gear arrangement.,Yes,MC0,Analysis,LR-04 Ground loads report,5,Open,
+23.479,Level landing conditions,Level landing with spin-up and spring-back.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.481,Tail down landing conditions,Tail-down landing.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.483,One-wheel landing conditions,One-wheel landing.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.485,Side load conditions,"Side load: n = 1.33, side factor 0.83.",Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.493,Braked roll conditions,"Braked roll: n = 1.33, friction 0.8.",Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.497,Supplementary conditions for tail wheels,Tail wheel conditions.,No,,Not applicable,,,Closed: N/A,Nose wheel.
+23.499,Supplementary conditions for nose wheels,Nose wheel conditions.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.505,Supplementary conditions for skiplanes,Skiplane conditions.,No,,Not applicable,,,Closed: N/A,No skis.
+23.507,Jacking loads,Jacking loads.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.509,Towing loads,Towing loads.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.511,Ground load; unsymmetrical loads on multiple-wheel units,Uneven loads on multiple-wheel units.,Yes,MC2,Analysis,LR-04 Ground loads report,5,Open,
+23.521,Water load conditions,"Water loads in any likely attitude, in the most severe sea likely. Rational analysis allowed; otherwise 23.523 to 23.537.",No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.523,Design weights and center of gravity positions,Weights and CG for water loads.,No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.525,Application of loads,Load application. Twin floats: each float is a hull at half the weight. Lift is two thirds of weight.,No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.527,Hull and main float load factors,"Step, bow and stern load factors from stall speed, deadrise and weight. Step factor at least 2.33.",No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.529(a),Hull and main float landing conditions,"Symmetrical step, bow and stern landings.",No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.529(b),Hull and main float landing conditions,Unsymmetrical landing for hulls and single floats.,No,,Not applicable,,,Closed: N/A,Landplane.
+23.529(c),Hull and main float landing conditions,"Unsymmetrical twin-float landing: 0.75 up on each float, 0.25 tan(deadrise) side load on one.",No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.531,Hull and main float takeoff condition,Takeoff inertia load on wing and attachment with zero lift.,No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.533,Hull and main float bottom pressures,"Float bottom pressures, local and distributed.",No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.535,Auxiliary float loads,Auxiliary float loads.,No,,Not applicable,,,Closed: N/A,Landplane.
+23.537,Seawing loads,Seawing loads from test data.,No,,Not applicable,,,Closed: N/A,Landplane.
+23.561,General,Emergency landing: occupant protection and item-of-mass load factors.,Yes,"MC2, MC4",Design data,Not produced: needs drawings and specifications,,Open,
+23.562,Emergency landing dynamic conditions,Dynamic seat protection.,No,,Not applicable,,,Closed: N/A,Commuter: the rule covers jets only.
+23.571,Metallic pressurized cabin structures,Pressurised cabin fatigue.,No,,Not applicable,,,Closed: N/A,Unpressurised cabin.
+23.572,"Metallic wing, empennage, and associated structures","Wing and tail fatigue for normal, utility and acrobatic.",No,,Not applicable,,,Closed: N/A,Commuter: 23.574 applies.
+23.573(a),Damage tolerance and fatigue evaluation of structure,"Composite structure: damage tolerance by test, or analysis supported by test.",Yes,"MC2, MC4, MC5",Analysis + test,FR-01 Fatigue and damage tolerance report,6,Open,
+23.573(b),Damage tolerance and fatigue evaluation of structure,"Metallic damage tolerance: probable damage sites, growth and residual strength.",Yes,"MC2, MC4, MC5",Analysis + test,FR-01 Fatigue and damage tolerance report,6,Open,
+23.574(a),Metallic damage tolerance and fatigue evaluation of commuter category airplanes,Commuter metallic damage tolerance for every part that could cause a catastrophic failure.,Yes,"MC2, MC4, MC5",Analysis + test,FR-01 Fatigue and damage tolerance report,6,Open,
+23.574(b),Metallic damage tolerance and fatigue evaluation of commuter category airplanes,"Safe life where damage tolerance is impractical, by analysis supported by test, with scatter factors.",Yes,"MC2, MC4",Analysis + test,FR-01 Fatigue and damage tolerance report,6,Open,
+23.575,Inspections and other procedures,Inspections go into the Limitations section of the continued airworthiness instructions.,Yes,MC2,Analysis,FR-01 Fatigue and damage tolerance report,6,Open,
+23.601,General,Questionable details proven by test.,Yes,"MC1, MC4",Design data,Not produced: needs drawings and specifications,,Open,
+23.603,Materials and workmanship,"Materials proven by experience or test, to approved specifications.",Yes,"MC1, MC4",Design data,Not produced: needs drawings and specifications,,Open,
+23.605,Fabrication methods,Sound fabrication; new methods need a test programme.,Yes,"MC1, MC4",Design data,Not produced: needs drawings and specifications,,Open,
+23.607,Fasteners,Fasteners and locking.,Yes,MC1,Design data,Not produced: needs drawings and specifications,,Open,
+23.609,Protection of structure,Protection against corrosion and wear.,Yes,MC1,Design data,Not produced: needs drawings and specifications,,Open,
+23.611,Accessibility provisions,Access for inspection.,Yes,MC1,Design data,Not produced: needs drawings and specifications,,Open,
+23.613,Material strength properties and design values,Design values on a statistical basis (99/95 or 90/95).,Yes,"MC2, MC4",Analysis + test,SR-01 Static strength report,6,Open,
+23.619,Special factors,Multiply the safety factor by special factors.,Yes,MC2,Analysis,SR-01 Static strength report,6,Open,
+23.621,Casting factors,Casting factors.,Yes,"MC2, MC4",Design data,Not produced: needs drawings and specifications,,Open,
+23.623,Bearing factors,Bearing factors.,Yes,MC2,Analysis,SR-01 Static strength report,6,Open,
+23.625,Fitting factors,Fitting factor 1.15 unless proven by test.,Yes,MC2,Analysis,SR-01 Static strength report,6,Open,
+23.627,Fatigue strength,Avoid stress concentrations as far as practicable.,Yes,MC1,Design data,Not produced: needs drawings and specifications,,Open,
+23.629(a),Flutter,"No flutter, reversal or divergence in the envelope; set tolerances; natural frequencies by vibration test or other approved method.",Yes,"MC2, MC5",Analysis + test,AR-01 Aeroelastic stability report,6,Open,
+23.629(b),Flutter,Flight flutter tests to VD.,Yes,MC6,Test,Not produced: physical test,,Open,
+23.629(c),Flutter,Rational analysis clear to 1.2 VD.,Yes,MC2,Analysis,AR-01 Aeroelastic stability report,6,Open,
+23.629(d),Flutter,Optional simplified criteria (Report No. 45).,No,,Not applicable,,,Closed: N/A,Large concentrated masses on the wing.
+23.629(e),Flutter,"Turboprops: include whirl mode and variations in propeller, engine and mount stiffness and damping.",Yes,MC2,Analysis,AR-01 Aeroelastic stability report,6,Open,
+23.629(f),Flutter,"Clear to VD after any single failure in controls, tabs or flutter damper.",Yes,MC2,Analysis,AR-01 Aeroelastic stability report,6,Open,
+23.629(g),Flutter,Clear to VD after fatigue failure of a principal element.,To decide,,To decide,,,Open,The reference study marked this not applicable. Decide for this aircraft.
+23.629(h),Flutter,Clear to VD with the damage assumed for residual strength.,Yes,MC2,Analysis,AR-01 Aeroelastic stability report,6,Open,
+23.629(i),Flutter,Modifications to an approved design.,To decide,,To decide,,,Open,The reference study marked this not applicable. Decide for this aircraft.
+23.751(a),Main float buoyancy,Each float: 80% excess buoyancy; stays afloat with any two compartments flooded.,No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.751(b),Main float buoyancy,At least four watertight compartments of similar volume per float.,No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.753,Main float design,Main floats meet 23.521.,No,,Not applicable,LR-05 Water loads report,5,Closed: N/A,Landplane.
+23.755,Hulls,Hull flooding.,No,,Not applicable,,,Closed: N/A,Landplane.
+23.757,Auxiliary floats,Auxiliary float righting moment.,No,,Not applicable,,,Closed: N/A,Landplane.

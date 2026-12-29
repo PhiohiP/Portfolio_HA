@@ -1,0 +1,111 @@
+{
+ "rudder kick": {
+  "V": 139.56825673212256,
+  "fin_side": 21757.659611949533,
+  "fin_bending": 41085.08625245385,
+  "tail_roll": 6515.164248119118,
+  "fin_root": 47600.25050057297,
+  "tail_vertical": -4746.8706497461635,
+  "rule": "23.441(a)(1)",
+  "margin": 0.649564917777246,
+  "plate_needed_mm": 1.3642787255686237,
+  "margin_design_plate": 2.511875313222426
+ },
+ "15 degrees of yaw": {
+  "V": 139.56825673212256,
+  "fin_side": 16606.993607956898,
+  "fin_bending": 31751.685514511464,
+  "tail_roll": 6335.446028903683,
+  "fin_root": 38087.13154341515,
+  "tail_vertical": -4746.8706497461635,
+  "rule": "23.441(a)(3)",
+  "margin": 1.0615809099104805,
+  "plate_needed_mm": 1.2897346233415463,
+  "margin_design_plate": 3.3890452723018685
+ },
+ "lateral gust": {
+  "V": 150.0613842333793,
+  "fin_side": 16058.491806605196,
+  "fin_bending": 30702.979342172246,
+  "tail_roll": 6126.196622222682,
+  "fin_root": 36829.175964394926,
+  "tail_vertical": -4746.8706497461635,
+  "rule": "23.443",
+  "margin": 1.1319972887545435,
+  "plate_needed_mm": 1.2810199583768556,
+  "margin_design_plate": 3.538959676908754
+ },
+ "commuter sideslip, estimate": {
+  "V": 263.7241190903391,
+  "fin_side": 59722.468788132224,
+  "fin_bending": 114186.17311940393,
+  "tail_roll": 22783.682986353953,
+  "fin_root": 136969.85610575788,
+  "tail_vertical": -22170.040524433716,
+  "rule": "23.441(b)",
+  "margin": -0.4267373454599608,
+  "plate_needed_mm": 2.1323027905846685,
+  "margin_design_plate": 0.22045937251399628
+ },
+ "full elevator, 100/80": {
+  "V": 139.56825673212256,
+  "fin_side": 0.0,
+  "fin_bending": 0.0,
+  "tail_roll": 8909.496676425564,
+  "fin_root": 8909.496676425564,
+  "tail_vertical": -46629.49706722476,
+  "rule": "23.427(b) split",
+  "margin": 7.813034692623692,
+  "plate_needed_mm": 1.2,
+  "margin_design_plate": 17.76269229422191
+ },
+ "slipstream bound": {
+  "V": 139.56825673212256,
+  "slipstream_ms": 16.454732782134272,
+  "q_rise": 0.5108691828665746,
+  "span_share": 0.5995356444880284,
+  "clearance_m": -0.1075860218345599,
+  "tailplane_side": 33917.34837578131,
+  "tailplane_root": 57016.232183425476,
+  "extra_roll": 13368.5876033643,
+  "margin_design_plate": 0.17601945003067132,
+  "plate_needed_mm": 2.176727949569824
+ },
+ "without balance or tabs": {
+  "rudder_deg": 2.6117540232957515,
+  "rudder_kick": 2273.0262011603472,
+  "sideslip_fin": 6239.21592554237,
+  "tailplane_gust_margin": -0.3116232265214539
+ },
+ "tail_root": [
+  {
+   "plate_mm": 1.4,
+   "basic": -0.5165988410344436,
+   "with_slipstream": -0.6299418399265639,
+   "fin_estimate": -0.6159579249942417
+  },
+  {
+   "plate_mm": 1.8,
+   "basic": -0.08399769013026959,
+   "with_slipstream": -0.29877261746994976,
+   "fin_estimate": -0.27227433929775846
+  },
+  {
+   "plate_mm": 2.2,
+   "basic": 0.33142885042225445,
+   "with_slipstream": 0.019248923006939256,
+   "fin_estimate": 0.05776473422796902
+  },
+  {
+   "plate_mm": 2.4,
+   "basic": 0.5362157261930103,
+   "with_slipstream": 0.17601945003067132,
+   "fin_estimate": 0.22045937251399628
+  }
+ ],
+ "lateral and largest vertical gust": {
+  "tailplane_root": 33713.931966491546,
+  "elevator_case": 43647.64458006118,
+  "governs": false
+ }
+}
