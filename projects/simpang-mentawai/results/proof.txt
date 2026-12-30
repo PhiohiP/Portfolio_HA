@@ -1,0 +1,32 @@
+p_range SUCCESSFUL
+p_turn SUCCESSFUL
+p_alt SUCCESSFUL
+p_sep SUCCESSFUL
+p_conf SUCCESSFUL
+p_near SUCCESSFUL
+p_place SUCCESSFUL
+p_among SUCCESSFUL
+p_coast SUCCESSFUL
+p_step SUCCESSFUL
+p_start SUCCESSFUL
+p_search SUCCESSFUL
+p_hold SUCCESSFUL
+p_end SUCCESSFUL
+control: track age not checked: p_step FAILED
+control: east position not checked: p_step FAILED
+control: bad track not reported: p_step FAILED
+control: recovery flag at the wrong level: p_step FAILED
+control: command changes with nothing live: p_step FAILED
+control: advisory dropped at the first bad own data: p_step FAILED
+control: lost aircraft not reported when there is no room: p_coast FAILED
+control: held height not moved into the band: p_step FAILED
+control: cause of a lost aircraft not given: p_step FAILED
+control: one track stands in for two aircraft: p_among FAILED
+control: any stand-in ends the hold: p_among FAILED
+control: a number believed at any distance: p_among FAILED
+control: the count of sightings not taken over: p_among FAILED
+control: an old track further away taken for the lost one: p_place FAILED
+control: one threat cycle is enough: p_start FAILED
+control: advisory ends one cycle early: p_end FAILED
+control: first safe candidate taken, not the cheapest: p_search FAILED
+control: command changed although it keeps clear: p_hold FAILED

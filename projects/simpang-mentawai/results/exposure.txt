@@ -1,0 +1,9 @@
+Kind | mean closing speed, km/h | share of crossings of a 3 km strip with a near collision (aircraft-days) | with loss of well clear
+helicopter | 183 | 0.0192 (76) | 0.178
+Caravan, Twin Otter, N219, C212 | 215 | 0.0008 (1) | 0.017
+all | 191 | 0.0130 (80) | 0.124
+
+Without the software, per 100,000 drone flight hours by day over 15,000 km2 | near collisions | losses of well clear
+Susi Air to Rokot: 3 return flights a week, 8 minutes low each way | 0.031 | 0.69
+each helicopter hour a week below 1,200 ft | 0.84 | 7.8
+a disaster: three helicopters, 3 hours a day each | 53 | 4.9e+02

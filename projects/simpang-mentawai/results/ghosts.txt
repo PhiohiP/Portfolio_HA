@@ -1,0 +1,10 @@
+Sensor | false tracks an hour | needless manoeuvres an hour | median length
+assumed sensor, 2000 m | 60 | 12.2 | 62 s
+assumed sensor, 2000 m | 30 | 6.4 | 65 s
+assumed sensor, 2000 m | 6 | 1.3 | 68 s
+assumed sensor, 2000 m | 1 | 0.3 | 68 s
+radar of the trial | 60 | 14.0 | 69 s
+radar of the trial | 30 | 8.1 | 69 s
+radar of the trial | 6 | 1.8 | 68 s
+radar of the trial | 1 | 0.4 | 70 s
+For at most one needless manoeuvre an hour: 3 to 5 false tracks an hour

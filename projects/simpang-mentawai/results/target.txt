@@ -1,0 +1,20 @@
+target/run.sh
+PC:     output hash 0ee1d955 over 3000 scenes, 2262 with an advisory
+target: output hash 0ee1d955 over 3000 scenes, 2262 with an advisory
+target: ticks heaviest 523323, no traffic 677
+target: calibration: 200000 instructions = 33599 ticks
+target unit tests, a twentieth of the random scenes: checks passed 20766, failed 0
+   text	   data	    bss	    dec	    hex	filename
+   5476	      0	      0	   5476	   1564	/tmp/tmp.RpsF3LeuEU/daa.o
+stack 64 bytes score_candidate
+stack 0 bytes daa_in_range
+stack 0 bytes daa_state_ok
+stack 0 bytes daa_conflict
+stack 0 bytes daa_nearest_dir
+stack 0 bytes daa_dir_diff
+stack 0 bytes daa_turn_step
+stack 0 bytes daa_alt_step
+stack 0 bytes daa_sep
+stack 0 bytes daa_init
+stack 0 bytes daa_shrink
+stack 1208 bytes daa_step

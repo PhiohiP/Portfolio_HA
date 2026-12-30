@@ -1,0 +1,21 @@
+tune 26 days 813 tracks 187 aircraft-days
+seen 16 days 1146 tracks 227 aircraft-days
+once 68 days 3296 tracks 825 aircraft-days
+fresh 40 days 1806 tracks 403 aircraft-days
+tracks 7061 hours 468.4 | below 1200 ft 148.7 h, and over 5.5 km from an airport 51.9 h
+('fixed', 'P28A') [216.22, 49.6, 9.96]
+('heli', 'AS50') [26.47, 24.45, 6.37]
+('heli', 'A169') [16.11, 13.21, 5.07]
+('heli', 'R66') [9.75, 9.16, 8.49]
+('heli', '') [10.95, 9.11, 4.14]
+('fixed', 'C208') [37.42, 8.85, 1.99]
+('fixed', 'BE20') [17.47, 4.04, 1.74]
+('heli', 'AS55') [4.85, 3.82, 0.87]
+('heli', 'B505') [3.7, 3.54, 3.3]
+('heli', 'A139') [4.35, 3.17, 1.74]
+('fixed', 'PA34') [3.49, 2.69, 0.01]
+('heli', 'B105') [2.64, 2.29, 0.99]
+('heli', 'A189') [2.73, 2.28, 0.74]
+('heli', 'AS32') [2.86, 1.93, 0.87]
+('heli', 'AS65') [2.77, 1.78, 0.78]
+('fixed', 'KT1') [82.77, 1.75, 1.71]

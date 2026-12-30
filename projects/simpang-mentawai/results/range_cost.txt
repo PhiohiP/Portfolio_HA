@@ -1,0 +1,41 @@
+usable range, km = published x (1 - 20 % reserve) x sensor power x headwind
+aircraft | still air | 5 m/s headwind | 10 m/s headwind
+Wingcopter 198 | 69 | 55 | 42
+    Tuapejat - Sioban 24 km:  closes up to a headwind of 16 m/s
+    Tuapejat - Muara Siberut 63 km:  closes up to a headwind of 2 m/s
+    Tuapejat - Saumanganyak 80 km:  does not close in still air
+    Tuapejat - Sikakap 108 km:  does not close in still air
+Wingcopter 198, cruise power 50 % above that of the published range | 47 | 38 | 28
+    Tuapejat - Sioban 24 km:  closes up to a headwind of 12 m/s
+    Tuapejat - Muara Siberut 63 km:  does not close in still air
+    Tuapejat - Saumanganyak 80 km:  does not close in still air
+    Tuapejat - Sikakap 108 km:  does not close in still air
+Gadfin Spirit One | 184 | 151 | 118
+    Tuapejat - Sioban 24 km:  closes up to a headwind of 24 m/s
+    Tuapejat - Muara Siberut 63 km:  closes up to a headwind of 18 m/s
+    Tuapejat - Saumanganyak 80 km:  closes up to a headwind of 16 m/s
+    Tuapejat - Sikakap 108 km:  closes up to a headwind of 11 m/s
+Gadfin Spirit One, cruise power 50 % above that of the published range | 126 | 103 | 81
+    Tuapejat - Sioban 24 km:  closes up to a headwind of 22 m/s
+    Tuapejat - Muara Siberut 63 km:  closes up to a headwind of 14 m/s
+    Tuapejat - Saumanganyak 80 km:  closes up to a headwind of 10 m/s
+    Tuapejat - Sikakap 108 km:  closes up to a headwind of 4 m/s
+
+yearly running cost, US dollars, all assumed:
+    two remote pilots 12,000 to 36,000
+    maintenance, 10 to 15 % of the aircraft price 15,000 to 45,000
+    insurance, 5 to 8 % of the aircraft price 7,500 to 24,000
+    energy, permits, data link, travel 5,500 to 15,000
+    total 40,000 to 120,000
+
+cost per flight out and back, US dollars: two aircraft (75,000 to 150,000 each) and two sensor sets (60,000 each) over five years, plus running cost
+    250 flights a year: 376 to 816, of which sensors 96
+    750 flights a year: 125 to 272, of which sensors 32
+    1500 flights a year: 63 to 136, of which sensors 16
+hydrogen, not included above: 3 to 24 US dollars a flight, all assumed
+
+chartered long boat with three 40 hp engines, out and back; flights a year at which the drone costs the same, cheap drone and dear boat to dear drone and cheap boat (hydrogen included)
+route | litres | US dollars with crew | break-even with sensors | without
+Tuapejat - Muara Siberut, 63 km | 147 to 284 | 112 to 285 | 333 to 2,071 | 248 to 1,827
+Tuapejat - Saumanganyak, 80 km | 187 to 360 | 134 to 348 | 273 to 1,754 | 203 to 1,548
+Tuapejat - Sikakap, 108 km | 252 to 486 | 170 to 451 | 211 to 1,401 | 157 to 1,236

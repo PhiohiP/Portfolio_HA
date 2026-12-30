@@ -1,0 +1,29 @@
+planted 445, do not compile 2, caught by unit tests 415, caught only by the NASA comparison 2, no effect on behaviour 26, MISSED 0
+oracle line 44 '0.0F' -> '1.0F' | static float f_abs(float x) { return (x < 0.0F) ? -x : x; } | 
+oracle line 54 '0.0F' -> '1.0F' | float lo = 0.0F; | 
+SURVIVED line 44 ' < ' -> ' <= ' | static float f_abs(float x) { return (x < 0.0F) ? -x : x; } | at 0 both give 0
+SURVIVED line 45 ' < ' -> ' <= ' | static float f_min(float a, float b) { return (a < b) ? a : b; } | equal inputs, same value
+SURVIVED line 46 ' > ' -> ' >= ' | static float f_max(float a, float b) { return (a > b) ? a : b; } | equal inputs, same value
+SURVIVED line 59 ' < ' -> ' <= ' | if (f_abs(rel->vu) < W_EPS) { | differs only at exactly 0.001 m/s; both branches are valid there
+SURVIVED line 73 ' > ' -> ' >= ' | if (a > A_EPS) { | differs only at exactly 0.0001 m2/s2; both branches are valid there
+SURVIVED line 89 ' * ' -> ' / ' | float   best_dot = (ve * DIR_E[0]) + (vn * DIR_N[0]); | DIR_N[0] is 1, so times and divide agree
+SURVIVED line 93 ' > ' -> ' >= ' | if (dot > best_dot) { | exact tie between two headings, both equally near
+SURVIVED line 135 ' < ' -> ' <= ' | if (alt < target) { | at the target both give the target
+SURVIVED line 200 ' += ' -> ' -= ' | side += s; | swaps the left and the right turn; both are judged
+SURVIVED line 231 '1.0F' -> '1.1F' | choice_t best = { 0, 0, -1.0F, false }; | any start value below zero loses to a score
+SURVIVED line 232 '0;' -> '1;' | int32_t  best_cost = 0; | not read before it is written
+SURVIVED line 236 ' < ' -> ' <= ' | for (i = 0; i < DAA_N_DIR; i++) { | heading 36 flies as heading 0 at no lower cost, first one wins
+SURVIVED line 319 '&&' -> '||' | const bool frozen = hold && (live == 0U); | without a hold and with nothing live there is nothing in the picture, so nothing asks for a change
+SURVIVED line 324 ' >= ' -> ' > ' | if (mission >= DAA_CLEAR_GAIN) { | differs only at exactly 1.2
+SURVIVED line 333 ' < ' -> ' <= ' | DAA_START_T, STRAIGHT) < DAA_START_LEVEL)) { | differs only at exactly 0.8
+SURVIVED line 341 '1.0F' -> '1.1F' | float now = -1.0F; | any value below zero loses to a score
+SURVIVED line 347 ' < ' -> ' <= ' | if ((now < 1.0F) && (!frozen)) { | differs only at exactly 1; a new search keeps the volume clear too
+SURVIVED line 359 ' > ' -> ' >= ' | if (c.score > need) { | differs only at an exact tie
+SURVIVED line 449 ' < ' -> ' <= ' | return (((de * de) + (dn * dn)) < (DAA_SAME_D * DAA_SAME_D)) | differs only at exactly 152.4 m
+SURVIVED line 450 ' < ' -> ' <= ' | && ((du * du) < (DAA_SAME_H * DAA_SAME_H)); | differs only at exactly 30.5 m
+SURVIVED line 467 ' < ' -> ' <= ' | near = daa_sep(de, dn, du) < 1.0F; | differs only at exactly 1
+SURVIVED line 481 ' < ' -> ' <= ' | return (((de * de) + (dn * dn)) < (d * d)) && ((du * du) < (h * h)); | differs only at exactly the edge of the reach
+SURVIVED line 481 ' < ' -> ' <= ' | return (((de * de) + (dn * dn)) < (d * d)) && ((du * du) < (h * h)); | differs only at exactly the edge of the reach
+SURVIVED line 496 '1.0F' -> '1.1F' | news->back = news->back || (m->age > 1.0F); | ages here are whole seconds
+SURVIVED line 506 ' < ' -> ' <= ' | if (mem[k].seen < seen) { | equal counts, same value
+SURVIVED line 510 '1.0F' -> '1.1F' | || ((m->age > 1.0F) && (!is_known(ctx, mem[k].id))); | ages here are whole seconds

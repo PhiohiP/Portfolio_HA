@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simpang Mentawai</title>
+<meta name="claude:search" content="Interactive 3D flight over the Mentawai Islands, Indonesia, at dawn. Fly a medical delivery drone and try to miss a crossing aircraft taken from real recorded flights, then watch the real avoidance software handle the same crossing. Includes a lab for sensors, wind and planted code errors, and the evidence behind it. Also known as a detect and avoid simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/familjen-grotesk@5.3.1/index.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body data-s="title">
+<canvas id="gl" aria-label="3D view of a delivery drone over the Mentawai Islands"></canvas>
+<div id="flash"></div>
+<header><button id="home">Simpang Mentawai</button><nav><button data-go="fly">Fly</button><button data-go="lab">Lab</button><button data-go="ev">Evidence</button><button id="snd" aria-pressed="false">Sound off</button></nav></header>
+<section id="title"><h1>Simpang Mentawai</h1><p>High swell can stop small boats in Mentawai while the wind is still light enough for a drone. So a drone carries medical samples between two islands, and an aircraft is about to cross its path. That pilot will never see it. The drone has to turn.</p><div><button class="pri" id="b1">Fly it yourself</button><button id="b2">Let the software fly</button></div></section>
+<div id="load"><i></i><span>Loading the islands</span></div>
+<p id="cap" role="status"></p>
+<div id="tag"><b></b><span></span></div><div id="m1" class="mk"></div><div id="m2" class="mk"></div>
+<div id="read"><div><b id="sep">0</b><span id="sepu">m apart</span></div><p id="order"></p></div>
+<div id="views"><button data-v="chase">Behind</button><button data-v="above">Above</button><button data-v="other">From the aircraft</button></div>
+<div id="cast"></div>
+<div id="pad" aria-hidden="true"><i></i></div>
+<section id="res"><h2></h2><p id="rs"></p><div id="bars"></div><div class="row"></div></section>
+<section id="lab"><h2>Lab</h2><div class="seg" id="lsen"><button data-x="adsb">It sends ADS-B</button><button data-x="own">Only my sensor</button></div>
+<label>Sensor range<output></output><input type="range" id="lr" min="1000" max="4000" step="250" value="2000"></label>
+<label>Command delay<output></output><input type="range" id="ld" min="1" max="10" step="1" value="1"></label>
+<label>Wind<output></output><input type="range" id="lw" min="0" max="14" step="1" value="5"></label>
+<label class="ck"><input type="checkbox" id="l2">Add a second aircraft</label><label class="ck"><input type="checkbox" id="l3">Sensor dies during the turn</label>
+<h3>Plant an error in the code</h3><div id="bugs"></div><pre id="diff"></pre><p id="dn"></p></section>
+<section id="ev"><div class="in"></div></section>
+<noscript>This page needs JavaScript.</noscript>
+<script>
+// Say what went wrong instead of waiting for ever.
+{ const stop = () => { if (!document.body.dataset.ready) document.querySelector('#load').innerHTML = '<span>The 3D flight could not start in this browser. Try a newer browser, or read the project on <a href="https://github.com/PhiohiP/Portfolio_HA" style="color:inherit">GitHub</a>.</span>', document.body.classList.add('wait'); };
+addEventListener('unhandledrejection', stop); addEventListener('error', stop, true); }
+</script>
+<script type="module" src="app.js" onerror="dispatchEvent(new Event('unhandledrejection'))"></script>
+</body></html>

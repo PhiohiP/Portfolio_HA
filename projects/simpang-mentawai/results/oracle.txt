@@ -1,0 +1,2 @@
+A conflict: cases 20000000, NASA says conflict 751264, disagreements 0, farthest from the boundary 0.00e+00 of the volume
+B headings: compared 2100000, NASA unsafe 174308, agree 2096650 (99.84 %), we call safe but NASA unsafe 1994 (of these 0 by more than 5 %, largest 0.033), we call unsafe but NASA safe 1356 (largest 0.033)

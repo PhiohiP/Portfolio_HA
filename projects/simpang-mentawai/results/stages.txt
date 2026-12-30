@@ -1,0 +1,18 @@
+Years until one near collision at 750 flight hours a year
+Equipment | known flights only | and 1 helicopter hour a week | and 10 | a disaster that lasts all year | most helicopter hours a week for one in 100 years (at the upper end of the interval)
+no avoidance | 4,300 | 150 | 16 | 2 | 1.6
+ADS-B In and this software, half of the aircraft send | 8,400 | 300 | 31 | 5 | 3 (3)
+the same with the camera of the trial | 31,000 | 1,100 | 110 | 18 | 11 (9)
+the same with an all-round 2 km sensor | 220,000 | 7,900 | 820 | 130 | 82 (47)
+
+Helicopter hours a week x drone hours a year for one near collision in 100 years, at the upper end of the interval, by the share of aircraft that send ADS-B
+Equipment | none | 20 % | 50 %
+ADS-B In and this software | 1,200 | 1,400 | 2,200
+the same with the camera of the trial | 3,600 | 4,500 | 7,100
+the same with an all-round 2 km sensor | 17,000 | 20,000 | 35,000
+
+The same as helicopter hours a week, when 20 % send
+Equipment | 230 flights, 80 km each way (400 hours a year) | 750 hours a year | 620 flights, 108 km each way (1,400 hours a year)
+ADS-B In and this software | 3.6 | 1.9 | 1.0
+the same with the camera of the trial | 11.3 | 6.0 | 3.1
+the same with an all-round 2 km sensor | 50.5 | 26.8 | 13.9

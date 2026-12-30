@@ -1,0 +1,69 @@
+TEST LLR-01 range check rejects values outside, NaN and infinity
+TEST LLR-02 each state field is checked on both sides
+TEST LLR-03 conflict prediction, hand-worked cases
+TEST LLR-04 nearest heading and speed
+TEST LLR-05 shortest turn
+TEST LLR-06 one turn step reaches the target the short way
+TEST LLR-07 height step
+TEST LLR-08 separation measure is 1 on the buffered boundary
+TEST LLR-10 LLR-09 head-on traffic: the command keeps clear with the least departure
+TEST LLR-10 overtaking traffic from each side is avoided to the other side
+TEST LLR-10 traffic slightly above and hard to turn from: go down
+TEST LLR-10 traffic slightly below: go up
+TEST LLR-10 no safe candidate: largest separation and recovery flag
+TEST LLR-10 two aircraft: the command clears both
+TEST LLR-11 initial context is inactive
+TEST LLR-12 advisory holds, ends only after five clear cycles
+TEST LLR-12 clear means 1.2, not just 1
+TEST LLR-12 an advisory that stops being safe is replaced
+TEST LLR-12 in recovery the command changes only for a gain above 20 percent
+TEST LLR-13 alert levels by time to loss of well clear
+TEST LLR-14 no traffic: healthy, quiet, repeatable
+TEST LLR-14 position offset does not matter
+TEST LLR-15 LLR-27 unusable ownship or mission data: fail at once, the advisory held for ten seconds, then all cleared
+TEST LLR-16 silent sensor: degraded, still guiding
+TEST LLR-17 more tracks than capacity: degraded, first eight used
+TEST LLR-18 an old track is moved forward to now
+TEST LLR-19 bad or stale track: left out and reported, others still used
+TEST LLR-09 vertical path stops at the target height and follows intruder climb
+TEST LLR-09 LLR-04 ownship heading matters: turns start from the present heading
+TEST LLR-10 LLR-09 every choice agrees with an exhaustive independent search
+  random scenes: safe 907 (down 436, up 128), recovery 4251
+TEST LLR-10 equal choices: turn right
+TEST LLR-10 LLR-12 a predicted separation of exactly 1 counts as clear
+TEST LLR-13 closing speed uses ownship east speed with the right sign
+TEST LLR-18 height is moved forward too
+TEST LLR-12 a held command stays while it is safe, even if a cheaper one exists
+TEST LLR-20 avoidance starts on two threat cycles out of three, not on one
+TEST LLR-20 a threat later than 25 s, or with a measure of 0.8 or more, does not start it
+TEST LLR-21 wind: heading is taken through the air, the path over the ground
+TEST LLR-22 height commands come from the allowed band given for this place
+TEST LLR-23 traffic lost during a manoeuvre is flown on from memory and reported
+TEST LLR-23 a track is remembered only after three sightings
+TEST LLR-23 a lost aircraft that is not in the way is not reported
+TEST LLR-23 the present path is judged with the enlarged volume, and the place of the scene does not matter
+TEST LLR-23 the mission path of a lost aircraft includes the wind
+TEST LLR-23 a number seen again replaces the memory, and there is room for eight live and eight lost aircraft
+TEST LLR-23 two lost aircraft in the way are both flown on, and the count of sightings stops at 100
+TEST LLR-23 a live track in the place of a lost one takes over, whatever its number
+TEST LLR-24 a reversal needs half as much separation again, from lowest to highest three times when neither keeps clear
+  reversals 648 (held 75, taken 573), other changes 548
+TEST LLR-25 an uncertain climb rate counts less
+TEST LLR-23 the place of a lost aircraft is compared in all three directions, up to the enlarged volume
+TEST LLR-26 a track that appears one second after the loss ends the hold once the lost one is out of the way; without an advisory nothing is counted
+TEST LLR-23 a lost aircraft is not taken for another one that was there before, unless both are in one place
+TEST LLR-23 one live track stands in for one lost aircraft only, and a remembered number is not a live one
+TEST LLR-27 the held height follows the allowed band, or is the present height
+TEST LLR-23 a new number takes over the count of sightings, so a loss right after it is not missed; seen again under a new number ends the hold
+TEST LLR-23 a known track in the same place keeps the larger count and does not end the hold
+TEST LLR-23 a number that jumps to another aircraft does not hide the lost one; the reach grows with the time out of sight
+TEST LLR-30 each cause has its own flag, and they add up
+TEST LLR-27 bad own data with a full memory
+TEST LLR-26 with the traffic lost the command is held for a minute, whatever the reason
+TEST LLR-26 a live track ends the hold: the lost one again, or one that appeared after the loss
+TEST LLR-26 a live track that was there before the loss does not end it, but the command may follow it
+TEST LLR-26 with nothing live a command is held even when memory says it is not clear
+TEST LLR-26 a silent sensor does not stop a new advisory, and the clear count starts again after a loss
+TEST LLR-28 a mission height outside the band is moved into it and reported
+TEST LLR-29 traffic that may turn: a command must also keep clear of a standard turn, the start of an advisory looks at the straight path only
+checks passed 87963, failed 0
